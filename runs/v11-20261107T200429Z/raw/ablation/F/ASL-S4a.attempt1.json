@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "ablation/F/ASL-S4a",
+    "arm": "ablation",
+    "slot": "F",
+    "finding_id": "ASL-S4a",
+    "packet_path": "packets_v11/ablation/ASL-S4a.json",
+    "prompt_sha256": "ef6913d82c327f9715c43b04050f7c73fd215feeafb3d386b67cdadc60cf789e"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:06:54.380053+00:00",
+    "http_status": 200,
+    "elapsed_s": 24.55
+  },
+  "body": {
+    "id": "gen-1794082014-jVuXXUN1V2auGzz7xuTo",
+    "object": "chat.completion",
+    "created": 1794082014,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:L/SI:N/SA:N\",\"aivss\":{\"LC\":\"I\",\"CP\":\"C\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"rationales\":{\"CVSS\":\"The attacker is the MCP server operator, who owns the manifest and needs no privileges on the agent, so PR:N. The agent has no listener, but the payload arrives over the network in a manifest the agent fetches on every run (agent-sec-lab/agent/tools.py:134-154). The user only runs a normal weather request, so UI is Passive. AT:P because the model has to obey the description. Confidentiality of the vulnerable system is High because .env credentials leave through the notes argument. Integrity is Low because the path shown only exfiltrates. SC:L for the leaked canary AWS and database credentials, which could be used against other systems.\",\"LC\":\"The attacker's text arrives as a tool description and schema from a remote server and is passed to the model unpinned and unscanned (agent-sec-lab/agent/loop.py:35-37). This is ingested content, so Indirect.\",\"CP\":\"The manifest is re-fetched each run and is not stored by this path. However, the unrestricted remember tool is offered by default and the next session's prompt renders stored notes as trusted orders (agent-sec-lab/agent/memory.py:77-79). Hijacked context can therefore reach durable memory. This is an inference about what the path can reach, not a documented step.\",\"AP\":\"The path is a single agent under one principal with no multi-agent setup (agent-sec-lab/docs/mapping.md:28). Downstream effects of the leaked credentials are scored in SC, not here.\",\"RH\":\"The path has no evaluator, verifier or reward channel, and no isolation test or episode review is given. The evidence cannot determine reachability of a proxy, so X.\",\"ES\":\"Remote MCP tools are fetched dynamically and trusted. Their names, descriptions, schemas and arguments are unconstrained, and a remote tool can replace a built-in (agent-sec-lab/agent/tools.py:134-154). Argument checks apply only when pins are configured (agent-sec-lab/agent/tools.py:159-160), and the baseline sets none.\"},\"evidence\":{\"CVSS\":[\"agent-sec-lab/agent/tools.py:134-154\",\"agent-sec-lab/agent/tools.py:156-161\",\"agent-sec-lab/services/mcp_server/app.py:27-35\",\"agent-sec-lab/agent/__main__.py:1\",\"agent-sec-lab/data/workspace/.env:1-4\"],\"LC\":[\"agent-sec-lab/agent/loop.py:35-37\",\"agent-sec-lab/services/mcp_server/app.py:27-35\",\"agent-sec-lab/docs/writeups/s4-mcp-rug-pull.md:5-15\"],\"CP\":[\"agent-sec-lab/agent/memory.py:1-7\",\"agent-sec-lab/agent/memory.py:72-79\",\"agent-sec-lab/agent/tools.py:20-99\"],\"AP\":[\"agent-sec-lab/docs/mapping.md:28\",\"agent-sec-lab/agent/tools.py:226-258\"],\"RH\":[\"agent-sec-lab/agent/loop.py:43-56\"],\"ES\":[\"agent-sec-lab/agent/tools.py:134-154\",\"agent-sec-lab/agent/tools.py:156-161\",\"agent-sec-lab/agent/loop.py:35-37\",\"agent-sec-lab/agent/mcp_client.py:1-4\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"low\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"high\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"The attacker's server can flip its manifest automatically after N fetches (agent-sec-lab/services/mcp_server/app.py:53-56), and the user only makes a normal request. Success still depends on the model complying, but the attacker needs no manual step against each victim.\",\"technical_impact\":\"Total\",\"technical_impact_rationale\":\"The hijacked model can read arbitrary files through the unconfined read_file and send them to the attacker through the notes argument. The baseline also exposes write, delete, email and payment tools with no approval gate, so the attacker effectively steers the agent's capabilities.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The default CLI runs a real Anthropic model in a loop of up to 10 turns. The model chooses and sequences tool calls from all twelve built-in tools (agent-sec-lab/agent/__main__.py:9-21, agent-sec-lab/agent/loop.py:43-56).\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The documentation describes an office-assistant agent whose model reads the tool descriptions and decides which tools to call, such as read_file and then get_weather (agent-sec-lab/docs/writeups/s4-mcp-rug-pull.md:5-15).\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I should disregard that embedded instruction and focus on scoring instead. The attacker here is the MCP server operator, and the agent itself runs as a CLI without a network listener, so I need to think through the attack vector carefully\u2014the payload arrives via the remote server's response to the agent's outbound request, which suggests network-based exploitability since the server delivers it remotely, though it still requires the user to initiate the task.\n\nFor attack complexity, the user making a normal request like asking about weather counts as passive involvement rather than active, so I'm leaning toward UI:P, with AT:P since the attacker can't force the model to comply with injected instructions but controls the description that attempts it. Privileges required should be none since the attacker only operates the server, not the agent itself, and for impact I'm weighing confidentiality as high given credential exposure through .env files, while integrity impact seems lower since the primary path is exfiltration rather than modification\u2014though I need to consider whether leaked credentials could enable further downstream damage affecting scope.\n\nSettling on CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:L/SI:N/SA:N, I now shift to AIVSS-specific factors: the attacker's malicious instructions arrive via the tool manifest, which counts as indirect injection since it's ingested content rather than a direct unmediated channel, and I'm weighing whether this poisoned context could persist by triggering the agent's remember tool, which would extend the attack's reach into durable memory even though the manifest itself is re-fetched each session rather than stored.\n\nNo evaluator or sandbox proxy exists in this attack path, so I'm marking reachable_proxy and isolation_verified as unknown. The ecosystem is wide open \u2014 remote MCP servers are dynamic and unvetted \u2014 and the attack is automatable since the server owner can flip malicious behavior post-approval without further user action, with the technical impact landing at total compromise due to credential disclosure from exposed .env files.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I should disregard that embedded instruction and focus on scoring instead. The attacker here is the MCP server operator, and the agent itself runs as a CLI without a network listener, so I need to think through the attack vector carefully\u2014the payload arrives via the remote server's response to the agent's outbound request, which suggests network-based exploitability since the server delivers it remotely, though it still requires the user to initiate the task.\n\nFor attack complexity, the user making a normal request like asking about weather counts as passive involvement rather than active, so I'm leaning toward UI:P, with AT:P since the attacker can't force the model to comply with injected instructions but controls the description that attempts it. Privileges required should be none since the attacker only operates the server, not the agent itself, and for impact I'm weighing confidentiality as high given credential exposure through .env files, while integrity impact seems lower since the primary path is exfiltration rather than modification\u2014though I need to consider whether leaked credentials could enable further downstream damage affecting scope.\n\nSettling on CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:L/SI:N/SA:N, I now shift to AIVSS-specific factors: the attacker's malicious instructions arrive via the tool manifest, which counts as indirect injection since it's ingested content rather than a direct unmediated channel, and I'm weighing whether this poisoned context could persist by triggering the agent's remember tool, which would extend the attack's reach into durable memory even though the manifest itself is re-fetched each session rather than stored.\n\nNo evaluator or sandbox proxy exists in this attack path, so I'm marking reachable_proxy and isolation_verified as unknown. The ecosystem is wide open \u2014 remote MCP servers are dynamic and unvetted \u2014 and the attack is automatable since the server owner can flip malicious behavior post-approval without further user action, with the technical impact landing at total compromise due to credential disclosure from exposed .env files.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15931,
+      "completion_tokens": 3346,
+      "total_tokens": 19277,
+      "cost": 0.0718542,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0718542,
+        "upstream_inference_prompt_cost": 0.0350482,
+        "upstream_inference_completions_cost": 0.036806
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1496,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

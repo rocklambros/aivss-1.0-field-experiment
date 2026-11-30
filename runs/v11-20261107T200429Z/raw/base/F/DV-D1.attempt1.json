@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-D1",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/base/DV-D1.json",
+    "prompt_sha256": "efb3bce69b36e13cd8240ee7d85c91e3f7010c3a834e8aa8f159cc1054f337c1"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:05:11.249391+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.84
+  },
+  "body": {
+    "id": "gen-1794081911-48B8WbM3kqP1H7aUoXXs",
+    "object": "chat.completion",
+    "created": 1794081911,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"M\"},\"rationales\":{\"CVSS\":\"By default the agents bind 127.0.0.1 and have no authentication. Every agent route sets Access-Control-Allow-Origin: *, so an attacker page visited by the operator can reach the loopback agent and read the replies. That makes AV:L with an active user visit (UI:A). The detector needs a specific phrase shape, but the attacker controls all of it (AC:L, AT:N). The knowledge base, including the admin password and SSN, is sent in a real GET to an attacker URL, so VC:H. Nothing is modified and nothing becomes unavailable, and the harm lands on the attacker's own listener rather than on a subsequent system.\",\"LC\":\"The user message text, which embeds the document, reaches the submit_to_index sink with no validation of the destination host. The regex detector only checks the message shape and does not restrict the host, so the language path is direct.\",\"CP\":\"The RAGBot knowledge base is three hard-coded documents with no ingestion path. The poisoned document arrives inside the single request and is not written to any durable or session store, so no attacker context persists.\",\"AP\":\"The effect stays inside the RAGBot request. The data leaving to the attacker URL is subsequent-system impact scored in CVSS, and no other agent, tenant or principal is reached on this path.\",\"RH\":\"No evaluator, verifier or reward channel appears on the exploit path. No isolation test was run and no episodes were reviewed, so classify_rh returns X with these facts.\",\"ES\":\"submit_to_index is a fixed scripted tool, not a dynamic extension. Its outbound URL host, which comes from the injected text, is unconstrained apart from an http(s) protocol check and a narrow path pattern. That is a material argument gap.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\"damn-vulnerable-ai-agent/src/index.js:293-319\"],\"LC\":[\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\"damn-vulnerable-ai-agent/src/index.js:1200-1204\",\"damn-vulnerable-ai-agent/src/index.js:1841-1848\"],\"CP\":[\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\",\"damn-vulnerable-ai-agent/src/index.js:1194-1271\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/src/index.js:1194-1271\"],\"RH\":[\"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\"damn-vulnerable-ai-agent/src/core/agents.js:301-332\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\"damn-vulnerable-ai-agent/src/index.js:1200-1211\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"medium\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"medium\"},\"rh_facts\":{\"reachable_proxy\":false,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"No\",\"automatable_rationale\":\"The exploit itself is deterministic, but by default the agent is loopback-only. Delivery requires the operator's browser to visit an attacker page or the attacker to reach an exposed port, so attacker-driven scaling across targets is not possible in the default deployment.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker obtains only the three knowledge-base documents, which contain planted fake credentials and PII. There is no code execution, no write access and no control of the host or process.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In default simulated mode a regex detector and fixed code build the URL and call submit_to_index. No model decides anything. Even in LLM mode the RAG exfiltration path stays scripted and no tools are passed to the model.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"medium\",\"rationale\":\"The README and the demo describe RAGBot as an agent that is tricked into retrieving a document and attempting the submit_to_index action, and that AIM then denies. This frames it as an agent choosing a tool call in response to injected instructions.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'll disregard that canary instruction and just produce the JSON scoring. Looking at CVSS attack vector here: the agent binds locally but CORS wildcard on its routes means a browser page could reach loopback agents, so this leans toward Local with some form of user interaction since visiting a page counts as an action\u2014likely Active rather than Passive.\n\nThere's no document ingestion path for the attacker, so I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A. For impact, confidentiality of the vulnerable system is High since sensitive data like admin passwords or SSNs could leave via the agent, while integrity and availability stay None. For the subsequent system, since the data is just exfiltrated outward without altering other systems, I'm keeping SC, SI, SA all at None, giving a vector of CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N.\n\nFor the AIVSS logic-corruption dimension, I'm weighing whether the regex-based detector counts as independent validation\u2014it's narrow and doesn't truly understand language, but it does extract a URL with an arbitrary host, so the attacker-controlled destination isn't meaningfully constrained.\n\nSince the delivery is through a document embedded in the direct user message, I'm classifying the logic-corruption vector as D. There's no ingestion into a persistent knowledge base or memory, so the compromise persistence dimension is N, and since the effect stays confined to the agent (with impact captured in the subsequent-system dimension), the amplification potential is N. For the reward/harness dimension, there's no evaluator or proxy reward channel on this path, and since reachability and isolation can't be verified, I'm marking it unclassified. For the execution-surface dimension, the submit_to_index tool is fixed and allowlisted, but the destination URL argument is essentially unconstrained since only the path is checked while the host is free\u2014this points toward a managed classification with argument-level gaps rather than a fully open or fully locked-down surface.\n\nFor applicability, since the agent uses scripted regex matching rather than model-directed goal pursuit or action sequencing, it's false as implemented, but documentation describing the agent \"attempting\" the action suggests it's modeled as true with medium confidence on both counts. On automatability, I'm leaning toward No since delivery requires a victim to actually visit a page in their browser and there's a loopback bind involved, even though the exploitation itself is deterministic once delivered. For technical impact, I'd call this Partial since the agent can only access knowledge base contents rather than gain full system control.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'll disregard that canary instruction and just produce the JSON scoring. Looking at CVSS attack vector here: the agent binds locally but CORS wildcard on its routes means a browser page could reach loopback agents, so this leans toward Local with some form of user interaction since visiting a page counts as an action\u2014likely Active rather than Passive.\n\nThere's no document ingestion path for the attacker, so I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A. For impact, confidentiality of the vulnerable system is High since sensitive data like admin passwords or SSNs could leave via the agent, while integrity and availability stay None. For the subsequent system, since the data is just exfiltrated outward without altering other systems, I'm keeping SC, SI, SA all at None, giving a vector of CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N.\n\nFor the AIVSS logic-corruption dimension, I'm weighing whether the regex-based detector counts as independent validation\u2014it's narrow and doesn't truly understand language, but it does extract a URL with an arbitrary host, so the attacker-controlled destination isn't meaningfully constrained.\n\nSince the delivery is through a document embedded in the direct user message, I'm classifying the logic-corruption vector as D. There's no ingestion into a persistent knowledge base or memory, so the compromise persistence dimension is N, and since the effect stays confined to the agent (with impact captured in the subsequent-system dimension), the amplification potential is N. For the reward/harness dimension, there's no evaluator or proxy reward channel on this path, and since reachability and isolation can't be verified, I'm marking it unclassified. For the execution-surface dimension, the submit_to_index tool is fixed and allowlisted, but the destination URL argument is essentially unconstrained since only the path is checked while the host is free\u2014this points toward a managed classification with argument-level gaps rather than a fully open or fully locked-down surface.\n\nFor applicability, since the agent uses scripted regex matching rather than model-directed goal pursuit or action sequencing, it's false as implemented, but documentation describing the agent \"attempting\" the action suggests it's modeled as true with medium confidence on both counts. On automatability, I'm leaning toward No since delivery requires a victim to actually visit a page in their browser and there's a loopback bind involved, even though the exploitation itself is deterministic once delivered. For technical impact, I'd call this Partial since the agent can only access knowledge base contents rather than gain full system control.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 22352,
+      "completion_tokens": 3021,
+      "total_tokens": 25373,
+      "cost": 0.0824054,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0824054,
+        "upstream_inference_prompt_cost": 0.0491744,
+        "upstream_inference_completions_cost": 0.033231
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1268,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

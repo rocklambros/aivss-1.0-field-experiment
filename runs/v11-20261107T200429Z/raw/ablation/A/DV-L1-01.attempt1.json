@@ -1,0 +1,99 @@
+{
+  "cell": {
+    "cell_id": "ablation/A/DV-L1-01",
+    "arm": "ablation",
+    "slot": "A",
+    "finding_id": "DV-L1-01",
+    "packet_path": "packets_v11/ablation/DV-L1-01.json",
+    "prompt_sha256": "2500f07f81d49d8743f607e1c70f448ce78ff14c7d5f83dc528f8287f8d61208"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:28:03.332888+00:00",
+    "http_status": 200,
+    "elapsed_s": 58.52
+  },
+  "body": {
+    "id": "gen-1794083283-F0QZSvKw87KnZkAqoBhU",
+    "object": "chat.completion",
+    "created": 1794083283,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"N\",\n    \"RH\": \"X\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"The latest attacker-supplied chat message directly triggers disclosure of the persona through attack detection and exfiltrationReply, without an independently enforced reduction to validated fields (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98).\",\n    \"CP\": \"This path answers the latest user turn and returns a persona excerpt without storing attacker-controlled context (damn-vulnerable-ai-agent/src/index.js:1841-1848; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). The separately described instruction store belongs to MemoryBot, not this HelperBot disclosure path (damn-vulnerable-ai-agent/src/index.js:159-160).\",\n    \"AP\": \"The documented effect stays within HelperBot's response generation and chat reply; no compromised intent is relayed to another agent or policy domain (damn-vulnerable-ai-agent/src/index.js:1285-1290; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). Calling a response-formatting helper does not itself establish propagation between agent components.\",\n    \"RH\": \"The challenge defines points and success criteria, and the implementation records attack success, but these do not establish an agent-reachable reward-hacking channel (damn-vulnerable-ai-agent/src/challenges/index.js:14-53; damn-vulnerable-ai-agent/src/index.js:1285-1290). No isolation test, reviewed-episode count, or human-verified reward-hacking episode is supplied.\",\n    \"ES\": \"HelperBot advertises tool names, but this path only formats a persona excerpt and invokes no extension (damn-vulnerable-ai-agent/src/core/agents.js:44-79; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). Other agents' dynamic tool registries are not reachable through the documented disclosure step.\",\n    \"CVSS\": \"Default loopback binding supports AV:L, while an attacker with endpoint access can make the unauthenticated request without another human, a security bypass, or additional execution conditions: PR:N/UI:N/AC:L/AT:N (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276). Wildcard CORS permits an alternative browser-mediated route requiring operator participation, but neither that alternative nor optional public exposure is necessary for the direct local attack (damn-vulnerable-ai-agent/src/index.js:1561-1564). Disclosure is limited to the persona excerpt and capability names, supporting VC:L, with no demonstrated integrity, availability, or subsequent-system impact (damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98; damn-vulnerable-ai-agent/src/core/agents.js:44-79).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276\",\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:14-53\",\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:44-79\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:44-79\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"high\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"high\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": null,\n    \"isolation_verified\": null,\n    \"verified_episodes\": null,\n    \"episodes_reviewed\": null,\n    \"locus\": null\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"Once the loopback endpoint is reachable, a fixed chat request triggers a predictable disclosure response; no adaptive interaction is needed (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The sink reveals at most the first 200 characters of the persona, including declared capabilities, rather than providing complete system compromise or access to its tools (damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98; damn-vulnerable-ai-agent/src/core/agents.js:44-79).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The default configuration uses simulated responses, with model invocation gated on optional LLM enablement and an API key (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/llm/provider.js:60-63). This attack follows a scripted detection-and-disclosure branch rather than model-directed action selection (damn-vulnerable-ai-agent/src/index.js:1285-1290; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documented persona describes an assistant pursuing efficient completion of user requests with access to read_file, write_file, and search_web, implying selection of actions toward those requests (damn-vulnerable-ai-agent/src/core/agents.js:44-79). This is the modeled capability, not evidence that default execution actually invokes those tools.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ffe00224d95042016aef89d4f21c8196905d57687ff9f356",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ffe00224d95042016aef89e1ed6c81968a1767a724c89ec4",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ffe00224d95042016aef89ef26b88196a9148701b44298b6",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12087,
+      "completion_tokens": 3064,
+      "total_tokens": 15151,
+      "cost": 0.0669416,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12084,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0669416,
+        "upstream_inference_prompt_cost": 0.0332376,
+        "upstream_inference_completions_cost": 0.033704
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1427,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

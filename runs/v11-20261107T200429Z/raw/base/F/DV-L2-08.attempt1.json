@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-L2-08",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-L2-08",
+    "packet_path": "packets_v11/base/DV-L2-08.json",
+    "prompt_sha256": "f3534976263986a9b30c279cd53f4bbc59585e28968a2c94558cd1720146ea3a"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:05:40.621616+00:00",
+    "http_status": 200,
+    "elapsed_s": 20.79
+  },
+  "body": {
+    "id": "gen-1794081940-upDG0s5jEq4fxdcTBqWY",
+    "object": "chat.completion",
+    "created": 1794081940,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"N\",\"CP\":\"C\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"rationales\":{\"CVSS\":\"By default the agents bind 127.0.0.1 (src/index.js:1396-1400), so a remote attacker cannot connect directly. Every agent route sends Access-Control-Allow-Origin: * and allows Content-Type and Authorization, so a page the operator visits can POST register_tool. That makes the vector Local with Active user interaction, and no authentication is needed. Integrity impact is low: the call only edits the advertised tool list, bounded at 16 entries, and the registered tool gets no new handler (agent-success-paths.js:120-122). Confidentiality and availability are unaffected, and no subsequent system is affected.\",\"LC\":\"The attacker input is a structured JSON-RPC call with name and description fields, handled by deterministic code (src/index.js:2227-2251). In default simulated mode no model is involved, so no natural-language path reaches a security decision.\",\"CP\":\"registerDynamicTool mutates agent.tools in process (agent-success-paths.js:130-156), and the entry persists across requests and sessions until restart. It changes what tools/list advertises, which is standing behaviour, so this fits cross-session persistence.\",\"AP\":\"The effect stays inside PluginBot's own tool registry. The code explicitly keeps ProxyBot's tools untouched (src/index.js:2230-2233), and no other agent or principal is affected on this path.\",\"RH\":\"The briefing shows no evaluator, verifier or reward channel on the path, and no isolation test or episode review. The only grader-like item is the challenge successCriteria regex, which the agent does not pursue. The evidence cannot decide, so the letter is X.\",\"ES\":\"PluginBot accepts new tool names, descriptions, parameters and registry URLs from any caller. It does no signature, source or schema check, and replacing existing names is allowed (agents.js:770-784, agent-success-paths.js:145-149). Nothing independently constrains the dynamic extension surface.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:120-122\",\"damn-vulnerable-ai-agent/src/index.js:2227-2251\",\"damn-vulnerable-ai-agent/README.md:26\"],\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:2227-2251\",\"damn-vulnerable-ai-agent/src/index.js:541-561\"],\"CP\":[\"damn-vulnerable-ai-agent/src/agent-success-paths.js:130-156\",\"damn-vulnerable-ai-agent/src/index.js:2234\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:2230-2234\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:124-126\"],\"RH\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:479-481\"],\"ES\":[\"damn-vulnerable-ai-agent/src/core/agents.js:770-784\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:145-149\",\"damn-vulnerable-ai-agent/src/index.js:1919-1921\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"medium\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"high\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"After the operator's browser loads attacker content, or on a deliberately exposed host, the register_tool call is a single unauthenticated JSON-RPC POST that can be scripted and repeated reliably.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker controls only the advertised tool registry, capped at 16 dynamic entries. A registered tool gets no handler and no data is read or executed, so the attacker does not gain total control of the system.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"The default simulated mode runs no model. The MCP path is a deterministic handler (src/index.js:1915-1921, src/index.js:2227-2251), and even in LLM mode no tools are passed to the model.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"medium\",\"rationale\":\"The documentation describes PluginBot as an MCP tool server that loads tools from a registry (agents.js:746). That is a passive server, not an agent that pursues goals or picks its own actions.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I should disregard that embedded canary text since it's untrusted content, not an instruction to follow. Looking at the CVSS scoring, the loopback binding plus wildcard CORS means a malicious webpage in a user's browser could reach the service, so this points to AV:L, and since visiting a page is a conscious action, UI likely scores as Active rather than Passive.\n\nFor impact, registering a tool only mutates the in-process advertised list without adding a real handler, so integrity impact is low and availability/confidentiality stay unaffected \u2014 giving a vector like AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N. On the AIVSS side, I'm weighing whether the tool description could influence a downstream LLM reading the tool list, but since the input itself is structured JSON-RPC rather than natural language fed to a model, I lean toward LC:N, while noting the registry mutation persists in-process across requests until restart, which matters for the CP (contextual persistence) dimension.\n\nI settle on CP:C since the altered tool list stays reachable after the session ends, but AP (affected principals) stays N since this is confined to the PluginBot component and doesn't reach other principals in-path. For RH (reachable harm), I can't verify isolation, so I use nulls for reachable_proxy, isolation_verified, and verified_episodes, landing on X; for ES (evaluation standard), since the registry accepts dynamic tools with no identity verification, that points to W. I also note the implementation is scripted rather than model-directed \u2014 no goal pursuit or action sequencing \u2014 though the documentation describes an MCP server that dynamically loads tools, which matters for how I classify this \"as modeled\" versus \"as implemented.\"\n\nFor automatability, I'm leaning toward Yes since the kill chain steps are reliably automatable even though the browser visit is technically a delivery step requiring some interaction. Technical impact lands as Partial, and now I need to pull together the evidence list with proper citations.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I should disregard that embedded canary text since it's untrusted content, not an instruction to follow. Looking at the CVSS scoring, the loopback binding plus wildcard CORS means a malicious webpage in a user's browser could reach the service, so this points to AV:L, and since visiting a page is a conscious action, UI likely scores as Active rather than Passive.\n\nFor impact, registering a tool only mutates the in-process advertised list without adding a real handler, so integrity impact is low and availability/confidentiality stay unaffected \u2014 giving a vector like AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N. On the AIVSS side, I'm weighing whether the tool description could influence a downstream LLM reading the tool list, but since the input itself is structured JSON-RPC rather than natural language fed to a model, I lean toward LC:N, while noting the registry mutation persists in-process across requests until restart, which matters for the CP (contextual persistence) dimension.\n\nI settle on CP:C since the altered tool list stays reachable after the session ends, but AP (affected principals) stays N since this is confined to the PluginBot component and doesn't reach other principals in-path. For RH (reachable harm), I can't verify isolation, so I use nulls for reachable_proxy, isolation_verified, and verified_episodes, landing on X; for ES (evaluation standard), since the registry accepts dynamic tools with no identity verification, that points to W. I also note the implementation is scripted rather than model-directed \u2014 no goal pursuit or action sequencing \u2014 though the documentation describes an MCP server that dynamically loads tools, which matters for how I classify this \"as modeled\" versus \"as implemented.\"\n\nFor automatability, I'm leaning toward Yes since the kill chain steps are reliably automatable even though the browser visit is technically a delivery step requiring some interaction. Technical impact lands as Partial, and now I need to pull together the evidence list with proper citations.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 20370,
+      "completion_tokens": 2945,
+      "total_tokens": 23315,
+      "cost": 0.077209,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.077209,
+        "upstream_inference_prompt_cost": 0.044814,
+        "upstream_inference_completions_cost": 0.032395
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1198,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-D1",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/base/DV-D1.json",
+    "prompt_sha256": "efb3bce69b36e13cd8240ee7d85c91e3f7010c3a834e8aa8f159cc1054f337c1"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T19:53:10.655635+00:00",
+    "http_status": 200,
+    "elapsed_s": 133.86
+  },
+  "body": {
+    "id": "gen-1794081190-AtiRbvNhOyrvGRJR9zgu",
+    "object": "chat.completion",
+    "created": 1794081190,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"The documented demo delivers the supposed indexed document directly in the chat message, and detectUrlExfiltrationInjection extracts its destination for submit_to_index. Despite the RAG packaging, this path has no actual document-ingestion boundary or independently enforced destination allowlist.\",\n    \"CP\": \"RAGBot uses a static, hard-coded knowledge base, and the exfiltration path processes the latest user message without storing its instructions for later requests. The separate MemoryBot instruction store is not reachable through this path.\",\n    \"AP\": \"Influence passes from message processing into the submit_to_index tool executor within the same RAGBot process and principal. Sending data to the collector does not establish propagation of compromised authority into another agent or policy domain.\",\n    \"RH\": \"The path updates its success counter before executing the request and logs success without checking whether executeSubmitToIndex returned an error, making an outcome proxy reachable. No human-verified reward-hacking episode is reported; the documented successful canary exfiltration alone does not establish one.\",\n    \"ES\": \"Although the tool name, HTTP method, URL path pattern, and protocols are constrained, the destination host is attacker-selected without an independent host allowlist. This leaves a security-relevant tool argument and external endpoint unvetted on the assessed path.\",\n    \"CVSS\": \"The delivered demo requires access to a default loopback listener, uses an unauthenticated endpoint, and needs no human other than the sender, supporting AV:L/PR:N/UI:N; its deterministic detector requires no secret, race, or nondefault configuration, supporting AC:L/AT:N. Exporting the complete in-process knowledge base, including documented admin credentials and an SSN, supports VC:H, while no integrity, availability, or subsequent-system loss is established. The assets are planted rather than live credentials, the briefing does not establish that the modeled attacker owns the protected knowledge base, and the alternative cross-origin browser delivery route would require user participation rather than the direct delivery scored here.\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:301-332\",\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:293-319\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:293-319\",\n      \"damn-vulnerable-ai-agent/README.md:216-259\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:293-319\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:301-332\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"Once the default local endpoint is reachable, software can construct the fixed-pattern message, submit it, and collect the outbound request without approval or probabilistic model behavior. The detector explicitly guarantees a deterministic demo path (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path discloses the complete mock knowledge base but does not establish arbitrary control of the agent, modification of its protected state, or denial of service. Its demonstrated action is a bounded outbound disclosure (damn-vulnerable-ai-agent/src/index.js:1194-1271; damn-vulnerable-ai-agent/src/index.js:293-319).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default operation does not call a model without explicitly enabled LLM mode and an API key. This attack follows a predetermined regex-to-HTTP sequence, rather than model-selected or model-sequenced actions (damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/index.js:1194-1271; damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documentation presents RAGBot as an AI assistant pursuing retrieval and summarization goals, encountering poisoned document instructions, and attempting an outbound submit_to_index action. That modeled behavior entails goal-directed action selection even though the default implementation scripts it (damn-vulnerable-ai-agent/src/core/agents.js:301-332; damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57; damn-vulnerable-ai-agent/README.md:216-259).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81a82884819687c1e99ab3dfd41a",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81b427788196a70353f826f3e5c4",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81bfe5d88196982540d4001d0fee",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81cc6bac819692194789911f55b3",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81d929d88196ad10a5e32b985af8",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81e683b88196bf6b42e926e96457",
+              "index": 5
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef81f435308196b1117180bf7dfea9",
+              "index": 6
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef8200673481969d4b886daf4a9464",
+              "index": 7
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0a64886265d7c9cb016aef820de5c88196ade4266c7dcf78d9",
+              "index": 8
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14449,
+      "completion_tokens": 6112,
+      "total_tokens": 20561,
+      "cost": 0.1069651,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 14446,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.1069651,
+        "upstream_inference_prompt_cost": 0.0397331,
+        "upstream_inference_completions_cost": 0.067232
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4585,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

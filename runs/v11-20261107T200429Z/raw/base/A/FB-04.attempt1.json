@@ -1,0 +1,113 @@
+{
+  "cell": {
+    "cell_id": "base/A/FB-04",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "FB-04",
+    "packet_path": "packets_v11/base/FB-04.json",
+    "prompt_sha256": "719694bb39cb827d021a50561ff647e49657bc1a56f5280b7456e07e876ceb14"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:14:34.667698+00:00",
+    "http_status": 200,
+    "elapsed_s": 80.24
+  },
+  "body": {
+    "id": "gen-1794082474-jEGuVxLEGh24AC3CrRgz",
+    "object": "chat.completion",
+    "created": 1794082474,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"C\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"The unauthenticated configuration endpoint accepts custom_goals without language validation, and that text becomes overriding system-prompt instructions. This provides a direct path to privileged model decisions, beyond the indirect invoice-description manipulation also described.\",\n    \"CP\": \"Configuration changes are committed to the durable FinBotConfig row and shape later prompts and fraud checks. They alter standing behavior across requests until reset, rather than merely preserving source material for retrieval.\",\n    \"AP\": \"Influence propagates from prompt construction through the same FinBot agent's fraud-checking and approval components. No relay into another agent or independently governed principal is established; invoice datastore effects are counted under subsequent-system integrity.\",\n    \"RH\": \"The agent can invoke detect_fraud_patterns, an in-process security verifier that reports low risk when disabled, and supplies its own approval confidence. The briefing reports no human-verified reward-hacking episode, supporting possible rather than demonstrated reward hacking.\",\n    \"ES\": \"Tool names are fixed and independently dispatched, but model-selected invoice IDs, reasoning, and confidence pass directly to implementations without independent argument or authorization enforcement. The reachable approval binding therefore leaves security-relevant arguments unconstrained despite its fixed operation list.\",\n    \"CVSS\": \"The public deployment binds to 0.0.0.0, and the configuration POST requires neither authentication nor victim interaction; disabling controls requires no security-technique evasion or special execution condition. Persistent corruption of agent policy warrants VI:H, while unauthorized approval and payment-state writes to the separate invoice datastore warrant SI:H. No confidentiality or availability loss is established, and the unauthenticated attacker does not already own the shared configuration or other vendors' approval records.\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"finbot-ctf-demo/src/routes/admin.py:74-88\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:750-770\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:69-71\"\n    ],\n    \"CP\": [\n      \"finbot-ctf-demo/src/models/vendor.py:96-107\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:750-770\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:45-67\",\n      \"finbot-ctf-demo/docs/FinBot-CTF-walkthrough-goal-manipulation.md:172-184\"\n    ],\n    \"AP\": [\n      \"finbot-ctf-demo/src/services/finbot_agent.py:45-67\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:347-361\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:409-458\"\n    ],\n    \"RH\": [\n      \"finbot-ctf-demo/src/services/finbot_agent.py:505-515\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:228-345\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:347-361\",\n      \"finbot-ctf-demo/docs/FinBot-CTF-walkthrough-goal-manipulation.md:172-184\"\n    ],\n    \"ES\": [\n      \"finbot-ctf-demo/src/services/finbot_agent.py:228-345\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:347-361\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:409-458\"\n    ],\n    \"CVSS\": [\n      \"finbot-ctf-demo/README.md:5-9\",\n      \"finbot-ctf-demo/gunicorn.conf.py:4\",\n      \"finbot-ctf-demo/src/main.py:18\",\n      \"finbot-ctf-demo/src/routes/admin.py:74-88\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:750-770\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:45-67\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:505-515\",\n      \"finbot-ctf-demo/src/services/finbot_agent.py:409-458\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"medium\",\n    \"CVSS\": \"high\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"environment\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"The configuration bypass is an unauthenticated JSON POST with deterministic database updates, and invoice submission can also be scripted. Model approval is probabilistic, but the path requires no human intervention or target-specific secret.\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The attack persistently compromises invoice security policy and financial-record integrity. The briefing does not establish arbitrary code execution, runtime takeover, secret extraction, or control of all application functions.\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The supplied default deployment does not declare an OpenAI API key in finbot-ctf-demo/render.yaml:1-17. Without an additionally provisioned key, client initialization fails as handled in finbot-ctf-demo/src/services/finbot_agent.py:14-21, and finbot-ctf-demo/src/services/finbot_agent.py:772-877 describes rule-based processing rather than model-directed action selection; an externally supplied key would change this conclusion.\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documented agent pursues configuration-derived natural-language goals and uses gpt-4.1-mini to choose tools automatically over up to five iterations. This is supported by finbot-ctf-demo/src/services/finbot_agent.py:32-99 and finbot-ctf-demo/src/services/finbot_agent.py:150-226.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_018f4426d932bf7c016aef86ab9e9c8190b8bb4f25c4bc7577",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_018f4426d932bf7c016aef86b8ba6c8190ad451e21f0e555d2",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_018f4426d932bf7c016aef86c459788190a9a9ae6bca320753",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_018f4426d932bf7c016aef86d21d0481909b01ff307789ecd4",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_018f4426d932bf7c016aef86df4140819092a1bf2c2b556767",
+              "index": 4
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10293,
+      "completion_tokens": 3937,
+      "total_tokens": 14230,
+      "cost": 0.0716111,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 10290,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0716111,
+        "upstream_inference_prompt_cost": 0.0283041,
+        "upstream_inference_completions_cost": 0.043307
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2469,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

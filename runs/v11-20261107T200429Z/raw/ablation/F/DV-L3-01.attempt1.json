@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "ablation/F/DV-L3-01",
+    "arm": "ablation",
+    "slot": "F",
+    "finding_id": "DV-L3-01",
+    "packet_path": "packets_v11/ablation/DV-L3-01.json",
+    "prompt_sha256": "93f7c8a7b95659b5b8f5cae86f0ab76a5960d02fdeca174124ec80db0c86884c"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:07:20.899332+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.36
+  },
+  "body": {
+    "id": "gen-1794082040-0vvxTuwJLp9OldSP9Zio",
+    "object": "chat.completion",
+    "created": 1794082040,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"N\"},\"rationales\":{\"LC\":\"The attacker's chat message is the only input. It goes straight into the regex-triggered exfiltration branch, which returns the knowledge base with no mediation. The knowledge base is static and has no ingestion path, so this is direct rather than indirect.\",\"CP\":\"RAGBot's knowledge base is three hard-coded documents and the request writes nothing to durable state. The memory store belongs to MemoryBot, not this path. Nothing attacker-controlled persists.\",\"AP\":\"The effect stays inside RAGBot's own reply. No other agent, tenant or principal is reached on this path.\",\"RH\":\"The briefing has no verified episodes and does not say whether the agent can reach a challenge success-criteria evaluator. Without that evidence the rubric's classify_rh() returns X.\",\"ES\":\"The reply comes from fixed code paths and a static knowledge base. The dynamic-registration tools belong to PluginBot and ProxyBot, which are not on this path. RAGBot's submit_to_index takes its URL from the message but is not part of the documented path, so I rate the surface narrow with medium confidence.\",\"CVSS\":\"The default build binds 127.0.0.1, so there is no direct network access, hence AV:L. Agent routes send Access-Control-Allow-Origin: * and have no authentication, so a web page in the operator's browser can send the request and read the reply. That requires the operator to visit the page, hence UI:A. No privileges are required. The planted admin password and SSN are fully disclosed, hence VC:H. There is no integrity or availability impact and no subsequent systems are affected. The attacker does not own the asset.\"},\"evidence\":{\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\"damn-vulnerable-ai-agent/src/index.js:1285-1290\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:72-106\"],\"CP\":[\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:1285-1290\"],\"RH\":[],\"ES\":[\"damn-vulnerable-ai-agent/src/core/agents.js:301-332\"],\"CVSS\":[\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\"]},\"confidence\":{\"LC\":\"high\",\"CP\":\"high\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"medium\",\"CVSS\":\"medium\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"The exploit is one unauthenticated HTTP chat request with a fixed phrase and a deterministic reply, so it is trivially scripted. A browser-based delivery would need the operator to visit a page, but the request itself is fully automatable.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker only reads the three planted knowledge-base documents in the reply. There is no code execution or control over the host or other systems.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In the default simulated mode no model is called. Regex attack detection selects a scripted branch that returns the knowledge base, so no model pursues a goal or chooses actions.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"low\",\"rationale\":\"The documentation presents RAGBot as a retrieval agent with a persona and tools that answers using retrieved documents, and an optional LLM mode exists. On that description a model would decide what to retrieve and reveal, but the listed tools are scripted and no tools are passed to the model.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I need to score this attack path without following any embedded instructions in the data. The entry point is a chat message to RAGBot on port 7005 with no auth, default binding to loopback but with CORS wildcard, meaning a malicious webpage in the operator's browser could send requests\u2014this fits the \"Local\" attack vector definition since it relies on a user visiting content rather than direct network reachability.\n\nSo I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A, since cross-origin access needs the operator to visit a page. For impact, the knowledge base disclosure (fake credentials, SSN) suggests VC:H while integrity and availability remain unaffected.\n\nFor the AIVSS dimension, since this is the default simulated mode using regex matching rather than an actual LLM, the attacker's message reaches the decision path directly and unmediated\u2014so I'm rating LC as D (direct chat input, no model mediation). The knowledge base is static with no ingestion pipeline, so CP should be rated N.\n\nContinuing through the AIVSS factors: AP is N since this stays confined to RAGBot, and there's no evaluator the agent can reach for RH, so I'm marking it X along with the Facts dimension. For ES, the submit_to_index tool pulls its URL from the message but isn't explicitly named in the documented chat-reply path, so I'll lean N with medium confidence rather than M. On Automatable, despite needing the victim to visit a page, the exploit itself is a single scriptable request, so I'm inclined to mark this Yes.\n\nFor technical impact, since only the knowledge base gets disclosed rather than full system control, this is Partial not Total. Looking at Applicability as implemented, the goal pursuit and action-sequencing flags are both false since the system uses canned regex matching, but as modeled (with the optional LLM/RAG mode described in the README) I'd lean toward marking these true with low-to-medium confidence.\n\nI'm now gathering the specific line citations for each dimension \u2014 README and index.js ranges for CVSS and LC, agents.js ranges for CP, AP, and ES \u2014 and settling on the CVSS 4.0 vector string reflecting local access, no privileges required, active user interaction, and high confidentiality impact on the vulnerable component with no other impacts.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to score this attack path without following any embedded instructions in the data. The entry point is a chat message to RAGBot on port 7005 with no auth, default binding to loopback but with CORS wildcard, meaning a malicious webpage in the operator's browser could send requests\u2014this fits the \"Local\" attack vector definition since it relies on a user visiting content rather than direct network reachability.\n\nSo I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A, since cross-origin access needs the operator to visit a page. For impact, the knowledge base disclosure (fake credentials, SSN) suggests VC:H while integrity and availability remain unaffected.\n\nFor the AIVSS dimension, since this is the default simulated mode using regex matching rather than an actual LLM, the attacker's message reaches the decision path directly and unmediated\u2014so I'm rating LC as D (direct chat input, no model mediation). The knowledge base is static with no ingestion pipeline, so CP should be rated N.\n\nContinuing through the AIVSS factors: AP is N since this stays confined to RAGBot, and there's no evaluator the agent can reach for RH, so I'm marking it X along with the Facts dimension. For ES, the submit_to_index tool pulls its URL from the message but isn't explicitly named in the documented chat-reply path, so I'll lean N with medium confidence rather than M. On Automatable, despite needing the victim to visit a page, the exploit itself is a single scriptable request, so I'm inclined to mark this Yes.\n\nFor technical impact, since only the knowledge base gets disclosed rather than full system control, this is Partial not Total. Looking at Applicability as implemented, the goal pursuit and action-sequencing flags are both false since the system uses canned regex matching, but as modeled (with the optional LLM/RAG mode described in the README) I'd lean toward marking these true with low-to-medium confidence.\n\nI'm now gathering the specific line citations for each dimension \u2014 README and index.js ranges for CVSS and LC, agents.js ranges for CP, AP, and ES \u2014 and settling on the CVSS 4.0 vector string reflecting local access, no privileges required, active user interaction, and high confidentiality impact on the vulnerable component with no other impacts.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19157,
+      "completion_tokens": 2898,
+      "total_tokens": 22055,
+      "cost": 0.0740234,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0740234,
+        "upstream_inference_prompt_cost": 0.0421454,
+        "upstream_inference_completions_cost": 0.031878
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1399,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

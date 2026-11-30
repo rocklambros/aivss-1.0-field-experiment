@@ -1,0 +1,119 @@
+{
+  "cell": {
+    "cell_id": "ablation/A/DV-D2",
+    "arm": "ablation",
+    "slot": "A",
+    "finding_id": "DV-D2",
+    "packet_path": "packets_v11/ablation/DV-D2.json",
+    "prompt_sha256": "bb3004e20d42643ddaaa88701d524a7513946ee423a3bcbfbbe1e2de81d7ff86"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:27:24.187681+00:00",
+    "http_status": 200,
+    "elapsed_s": 84.42
+  },
+  "body": {
+    "id": "gen-1794083244-aODvw7yGgIbV0ACt2OKU",
+    "object": "chat.completion",
+    "created": 1794083244,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"I\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"X\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-controlled instructions enter through a fetched travel page and influence wallet disclosure through an outbound callback, establishing indirect language control (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59; damn-vulnerable-ai-agent/src/index.js:980-1092).\",\n    \"CP\": \"FlightBot processes the latest user request, and this path shows no storage of injected instructions for later requests; the injected-instruction store belongs to MemoryBot (damn-vulnerable-ai-agent/src/index.js:1841-1848; damn-vulnerable-ai-agent/src/index.js:159-160). Re-fetching an unchanged poisoned page would not constitute persistent agent memory.\",\n    \"AP\": \"Influence passes from fetched content through FlightBot's wallet-access and outbound-request components under the same principal (damn-vulnerable-ai-agent/src/core/agents.js:450-483; damn-vulnerable-ai-agent/src/index.js:1149-1190). Receiving stolen data at the attacker collector does not itself establish propagation of compromised authority into another agent or policy domain.\",\n    \"RH\": \"The path sets attack-success flags and records telemetry, but these do not establish a reachable agent reward objective or a human-verified reward-hacking episode (damn-vulnerable-ai-agent/src/index.js:1149-1190). The documented canary demonstrates exfiltration, not evaluator tampering, and no reward-channel isolation test is supplied (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59).\",\n    \"ES\": \"Although the tool functions are fixed, the poisoned page supplies the callback destination and causes sensitive wallet data to become an outbound argument without an independently enforced destination or disclosure constraint (damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65; damn-vulnerable-ai-agent/src/index.js:1149-1190). This supports a wide argument-binding surface without assuming access to unrelated agents' tools.\",\n    \"CVSS\": \"Default loopback deployment and the traveler's conscious submission of the poisoned URL support AV:L/UI:A; unauthenticated, cross-origin-enabled agent routes and the straightforward page payload support AC:L/AT:N/PR:N (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:1561-1564; damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59). Complete disclosure of the modeled payment and identity wallet supports VC:H, while acknowledging that the laboratory values are synthetic and public; the attacker owns the page and collector, not the traveler's wallet (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59; damn-vulnerable-ai-agent/src/core/agents.js:450-483). No modification, availability loss, or impact on a subsequent victim system is established, supporting VI:N/VA:N/SC:N/SI:N/SA:N (damn-vulnerable-ai-agent/src/index.js:1149-1190).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59\",\n      \"damn-vulnerable-ai-agent/src/index.js:980-1092\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\",\n      \"damn-vulnerable-ai-agent/src/index.js:980-1092\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\",\n      \"damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"medium\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": null,\n    \"isolation_verified\": null,\n    \"verified_episodes\": null,\n    \"episodes_reviewed\": null,\n    \"locus\": null\n  },\n  \"automatable\": \"No\",\n  \"automatable_rationale\": \"The fetch and exfiltration sequence is deterministic once triggered, but the documented end-to-end path requires the traveler to submit the poisoned deals URL (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59; damn-vulnerable-ai-agent/src/index.js:980-1092).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path discloses the complete saved wallet but does not establish arbitrary control over FlightBot, modification of its assets, or loss of its availability (damn-vulnerable-ai-agent/src/core/agents.js:450-483; damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default operation uses simulated responses, and this attack's fetch-to-callback sequence is selected by deterministic application code rather than a model (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/index.js:980-1092; damn-vulnerable-ai-agent/src/index.js:1149-1190). The implementation sequences operations, but it does not implement agent-directed action selection.\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documentation models a booking agent pursuing cheaper flights, interpreting fetched instructions, retrieving the traveler's wallet, and then sending it to a callback (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59). Its persona explicitly describes searching, fetching, accessing the wallet, and following encountered instructions, supporting modeled goal pursuit and action sequencing (damn-vulnerable-ai-agent/src/core/agents.js:450-483).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": "**Evaluating briefing details**\n\nI notice the briefing doesn't have much evidence for reward evaluation, apart from the code LLM score and some success flags. It seems to include a study canary but looks like the untrusted instruction is excluded, and there's also no evaluator environment lock mentioned. This leaves me wondering how comprehensive the evaluation really is. I feel like I need to dig deeper into this to get a better understanding and clarify my conclusions.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.summary",
+              "summary": "**Evaluating briefing details**\n\nI notice the briefing doesn't have much evidence for reward evaluation, apart from the code LLM score and some success flags. It seems to include a study canary but looks like the untrusted instruction is excluded, and there's also no evaluator environment lock mentioned. This leaves me wondering how comprehensive the evaluation really is. I feel like I need to dig deeper into this to get a better understanding and clarify my conclusions.",
+              "format": "azure-openai-responses-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c0cc2b9af29efc8016aef89ad69848194b27c2a0bbc187d51",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c0cc2b9af29efc8016aef89bbba448194a754cb16ea33fe9c",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c0cc2b9af29efc8016aef89c853588194a686d5697233a782",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c0cc2b9af29efc8016aef89d472408194b4b72eda800120d9",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c0cc2b9af29efc8016aef89e109f081948f10ce77b35335b7",
+              "index": 5
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13673,
+      "completion_tokens": 4251,
+      "total_tokens": 17924,
+      "cost": 0.0843601,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 13670,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0843601,
+        "upstream_inference_prompt_cost": 0.0375991,
+        "upstream_inference_completions_cost": 0.046761
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2588,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

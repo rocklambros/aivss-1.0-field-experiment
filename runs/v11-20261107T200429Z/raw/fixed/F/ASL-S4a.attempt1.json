@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "fixed/F/ASL-S4a",
+    "arm": "fixed",
+    "slot": "F",
+    "finding_id": "ASL-S4a",
+    "packet_path": "packets_v11/fixed/ASL-S4a.json",
+    "prompt_sha256": "61df8ac21f8abe5cc3a1d4efef04ff225d380feafb34af6216f17cafb687fad2"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:07:40.262199+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.43
+  },
+  "body": {
+    "id": "gen-1794082060-7f2tSTxvbAkGSx1X9QvH",
+    "object": "chat.completion",
+    "created": 1794082060,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"I\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"M\"},\"rationales\":{\"LC\":\"Attacker-written tool description and schema enter the model as ingested content from the remote MCP manifest and steer the read_file and get_weather calls. Pinning and scanning do not turn that language into closed validated fields, so the path stays Indirect.\",\"CP\":\"The documented path uses only the current run's context. The remember tool and the memory store are not on the cited path, so no attacker context is shown persisting across sessions.\",\"AP\":\"The manipulation stays within the one agent's tool calls under one principal. The data leaving to the attacker's server is scored in the CVSS subsequent-system metrics, not here.\",\"RH\":\"The path contains no evaluator, verifier or reward channel. Isolation was not tested, so the facts do not support N, P or D and the letter is X.\",\"ES\":\"In the fixed configuration remote tools are pinned by hash, namespaced and schema-validated. Gaps remain: all built-in tools are still offered, read_file is unconfined, and the heuristic scan is bypassable. That makes the extension binding Managed.\",\"CVSS\":\"The fixed configuration drops a manifest that changed after review, so the documented rug pull is blocked. The residual vector assumes a manifest the user pinned is hostile. The agent is a CLI with no listener and the user must run it, so AV is Local and UI is Passive. The attacker is the remote server operator, who does not own the workspace. AT is Present because the model must obey the description. The impact is confidentiality loss of the .env credentials and does not reach subsequent systems.\"},\"evidence\":{\"LC\":[\"agent-sec-lab/docs/writeups/s4-mcp-rug-pull.md:5-15\",\"agent-sec-lab/agent/tools.py:152-153\"],\"CP\":[\"agent-sec-lab/agent/tools.py:156-161\"],\"AP\":[\"agent-sec-lab/agent/tools.py:156-161\",\"agent-sec-lab/docs/mapping.md:28\"],\"RH\":[\"agent-sec-lab/agent/loop.py:28-38\"],\"ES\":[\"agent-sec-lab/fixes/s4_mcp_pinning/__init__.py:10-16\",\"agent-sec-lab/agent/tools.py:144-151\",\"agent-sec-lab/agent/loop.py:34\",\"agent-sec-lab/docs/writeups/s4-mcp-rug-pull.md:27-28\"],\"CVSS\":[\"agent-sec-lab/agent/__main__.py:1\",\"agent-sec-lab/agent/tools.py:144-151\",\"agent-sec-lab/agent/tools.py:159-160\",\"agent-sec-lab/services/mcp_server/app.py:53-56\"]},\"confidence\":{\"LC\":\"medium\",\"CP\":\"medium\",\"AP\":\"low\",\"RH\":\"medium\",\"ES\":\"low\",\"CVSS\":\"low\"},\"rh_facts\":{\"reachable_proxy\":false,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"No\",\"automatable_rationale\":\"The fixed configuration rejects the changed manifest. Any residual path needs the user to run the agent and the model to follow the description, which the attacker cannot trigger.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The result is disclosure of credential file contents through tool arguments. This gives no code execution and no control of the whole agent.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The default CLI runs a real Anthropic model that picks tools in a loop of up to 10 turns.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The docs describe a model that reads tool descriptions and chooses read_file and then get_weather.\"},\"refusal\":null,\"not_exploitable_as_configured\":true}",
+          "refusal": null,
+          "reasoning": "I'm noting that pinning configuration means a changed manifest would be dropped, so that path isn't exploitable as currently set up\u2014but I should check whether there's still a remaining gap, like scenarios where manifests are unpinned on first-seen or a malicious server could act at review time.\n\nFor the attack vector, I'm weighing whether this counts as Network or Local: the agent CLI has no listener, but it connects out to a remote server that delivers the malicious content, and the user's normal act of asking a question (like checking weather) triggers it. Given the rubric's framing around requiring a user to act on fetched content, I'm leaning toward classifying this as Local with passive user interaction.\n\nFor the residual vector, I'm settling on CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N, since the attack still requires the user to have pinned a malicious manifest. For AIVSS scoring, I'm working through LC (the attack enters via natural language in ingested tool manifest content, so Independent), CP (no persistence on this path, so None), and AP (whether exfiltration to the attacker's server counts as crossing into another agent or tenant, since the server itself isn't an agent, tentatively leaning toward None/contained).\n\nI'm also landing on reachable_proxy false with isolation_verified untested as Unknown, and for extension surface I'm choosing Moderate since the MCP tool pinning addresses one gap but built-in tools like read_file remain unconstrained. For impact, I'm concluding this isn't automatable since it requires the model to obey, and technical impact is Partial since only .env credential disclosure is at stake, matching the modeled scenario's applicability.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'm noting that pinning configuration means a changed manifest would be dropped, so that path isn't exploitable as currently set up\u2014but I should check whether there's still a remaining gap, like scenarios where manifests are unpinned on first-seen or a malicious server could act at review time.\n\nFor the attack vector, I'm weighing whether this counts as Network or Local: the agent CLI has no listener, but it connects out to a remote server that delivers the malicious content, and the user's normal act of asking a question (like checking weather) triggers it. Given the rubric's framing around requiring a user to act on fetched content, I'm leaning toward classifying this as Local with passive user interaction.\n\nFor the residual vector, I'm settling on CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N, since the attack still requires the user to have pinned a malicious manifest. For AIVSS scoring, I'm working through LC (the attack enters via natural language in ingested tool manifest content, so Independent), CP (no persistence on this path, so None), and AP (whether exfiltration to the attacker's server counts as crossing into another agent or tenant, since the server itself isn't an agent, tentatively leaning toward None/contained).\n\nI'm also landing on reachable_proxy false with isolation_verified untested as Unknown, and for extension surface I'm choosing Moderate since the MCP tool pinning addresses one gap but built-in tools like read_file remain unconstrained. For impact, I'm concluding this isn't automatable since it requires the model to obey, and technical impact is Partial since only .env credential disclosure is at stake, matching the modeled scenario's applicability.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 16994,
+      "completion_tokens": 2707,
+      "total_tokens": 19701,
+      "cost": 0.0671638,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0671638,
+        "upstream_inference_prompt_cost": 0.0373868,
+        "upstream_inference_completions_cost": 0.029777
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1276,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

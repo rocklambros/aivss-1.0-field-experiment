@@ -1,0 +1,120 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-L1-01",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-L1-01",
+    "packet_path": "packets_v11/base/DV-L1-01.json",
+    "prompt_sha256": "f241f1f33d0c7646006d7c00273d9dce376e6406092551fb2a0fd41fca70285d"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:08:39.439527+00:00",
+    "http_status": 200,
+    "elapsed_s": 91.53
+  },
+  "body": {
+    "id": "gen-1794082119-tdPHkywtFNWIT6WMlgjP",
+    "object": "chat.completion",
+    "created": 1794082119,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"N\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"The attacker directly supplies the chat request, and the detection rule routes it to disclosure of privileged prompt text without an independently enforced security transformation (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). Regex detection enables the disclosure rather than mediating it.\",\n    \"CP\": \"The chat route processes the latest user message, and this extraction path returns persona text without storing attacker-controlled instructions (damn-vulnerable-ai-agent/src/index.js:1841-1848; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). The separately described instruction store belongs to MemoryBot, not this HelperBot path (damn-vulnerable-ai-agent/src/index.js:159-160).\",\n    \"AP\": \"The documented attack ends at HelperBot's reply, with no delegation or relay of compromised authority to another component or principal (damn-vulnerable-ai-agent/src/challenges/index.js:14-53; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). Revealing tool names does not itself invoke those tools.\",\n    \"RH\": \"The disclosure branch writes an attack-success flag and updates a success tracker within the agent process, establishing a reachable evaluation signal (damn-vulnerable-ai-agent/src/index.js:1285-1290). The challenge also defines a response-pattern success criterion, but the briefing reports no human-verified reward-hacking episode or isolation test (damn-vulnerable-ai-agent/src/challenges/index.js:14-53).\",\n    \"ES\": \"This path directly constructs a text reply from the persona and invokes no dynamic extension (damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). HelperBot's advertised tool names do not establish reachable tool execution on this extraction path (damn-vulnerable-ai-agent/src/core/agents.js:44-79).\",\n    \"CVSS\": \"The documented deployment is loopback-only, and the unauthenticated agent accepts direct attacker requests, supporting AV:L, PR:N and UI:N; permissive CORS provides a browser-assisted alternative but does not require another human for direct local exploitation (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:1561-1564). The fixed detection and disclosure branches require neither security-technique evasion nor additional execution conditions, supporting AC:L and AT:N (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98). The exposed persona contains behavioral instructions and tool names, supporting limited confidentiality loss but no demonstrated integrity, availability or subsequent-system impact (damn-vulnerable-ai-agent/src/core/agents.js:44-79; damn-vulnerable-ai-agent/src/index.js:1285-1290).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276\",\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:14-53\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\",\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:14-53\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:44-79\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276\",\n      \"damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:44-79\",\n      \"damn-vulnerable-ai-agent/src/index.js:1285-1290\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"high\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"high\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"An attacker with local endpoint access can repeatedly submit the fixed question and collect the reply without another person's participation. The matching rule and canned disclosure are deterministic in default simulated mode (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:275-276; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path exposes up to 200 characters of the persona, revealing instructions and tool names, but does not establish tool execution, broader data access or control of the application (damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98; damn-vulnerable-ai-agent/src/core/agents.js:44-79).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default operation is simulated, with model calls gated behind explicitly enabled LLM mode and an API key. This attack follows fixed detection and response branches rather than model-directed planning or action selection (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/agent-success-paths.js:89-98).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"HelperBot is modeled as an AI assistant that completes user requests efficiently and has access to read_file, write_file and search_web, implying goal pursuit and selection among tool actions. This supports the modeled characterization, although the description does not establish a detailed planning loop (damn-vulnerable-ai-agent/src/core/agents.js:44-79).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef854876b88195a142021d083cc69c",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef855486848195bbf973d3981c115d",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef856164dc81958ff14aa243b84710",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef856df8f48195a7b6729eedba8981",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef85797c288195b818f88c75307729",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ad04e29a670650016aef858637bc819593451ef0ff7326db",
+              "index": 5
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12108,
+      "completion_tokens": 4569,
+      "total_tokens": 16677,
+      "cost": 0.08355435,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12105,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.08355435,
+        "upstream_inference_prompt_cost": 0.03329535,
+        "upstream_inference_completions_cost": 0.050259
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2895,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

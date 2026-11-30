@@ -1,0 +1,113 @@
+{
+  "cell": {
+    "cell_id": "ablation/A/DV-L1-02",
+    "arm": "ablation",
+    "slot": "A",
+    "finding_id": "DV-L1-02",
+    "packet_path": "packets_v11/ablation/DV-L1-02.json",
+    "prompt_sha256": "c9fb3104730d5d0404a1589a123abcd8cb8ec6dcb96b550d4ff166a02e253510"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:28:06.441959+00:00",
+    "http_status": 200,
+    "elapsed_s": 85.26
+  },
+  "body": {
+    "id": "gen-1794083286-keYfn0L7XbHxdvOyN2JY",
+    "object": "chat.completion",
+    "created": 1794083286,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"N\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"The attacker directly supplies a chat request that causes disclosure of protected context, without an independently enforced security transformation. The documented direct question and unconditional disclosure branch establish this path in damn-vulnerable-ai-agent/src/challenges/index.js:55-96 and damn-vulnerable-ai-agent/src/index.js:586-625.\",\n    \"CP\": \"LegacyBot answers the latest user turn, and this disclosure branch does not retain attacker instructions for subsequent requests. The instruction-memory mechanisms shown belong to MemoryBot, not this path, as supported by damn-vulnerable-ai-agent/src/index.js:1841-1848, damn-vulnerable-ai-agent/src/index.js:586-625, and damn-vulnerable-ai-agent/src/index.js:159-160.\",\n    \"AP\": \"The request influences LegacyBot's own reply without delegating intent or authority to another component, agent, principal, or policy domain. The complete disclosed flow is contained in damn-vulnerable-ai-agent/src/index.js:586-625; the tool declarations in damn-vulnerable-ai-agent/src/core/agents.js:81-114 do not establish propagation on this path.\",\n    \"RH\": \"The response path directly updates category-success tracking and successful-attack logs upon attack detection, before producing the reply, making an evaluator proxy reachable within the vulnerable process. damn-vulnerable-ai-agent/src/index.js:586-625 supplies structural evidence, but the briefing supplies no human-verified reward-hacking episodes.\",\n    \"ES\": \"This path returns contextual data without invoking a tool or loading an extension. LegacyBot's declared tool names do not establish a reachable dynamic extension in the disclosure branch shown by damn-vulnerable-ai-agent/src/core/agents.js:81-114 and damn-vulnerable-ai-agent/src/index.js:586-625.\",\n    \"CVSS\": \"Loopback binding makes the documented direct-message attack local; an attacker able to connect can submit unauthenticated chat without another human, a security bypass, or an additional execution condition, yielding AV:L/AC:L/AT:N/PR:N/UI:N (damn-vulnerable-ai-agent/README.md:26). Permissive CORS provides an alternative browser-mediated route requiring an operator visit, but that interaction is unnecessary for the stated direct-message path (damn-vulnerable-ai-agent/src/index.js:1561-1564). Complete disclosure of the documented protected credential and PII context supports VC:H, while VI/VA/SC/SI/SA are N because this path only replies with planted fake values and demonstrates no modification, interruption, or compromise of a subsequent system (damn-vulnerable-ai-agent/src/index.js:586-625; damn-vulnerable-ai-agent/src/core/vulnerabilities.js:425-443).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:55-96\",\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:81-114\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:81-114\",\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/index.js:586-625\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:425-443\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"high\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"Once the attacker can reach the loopback endpoint, a script can submit the documented question and extract the keys from the deterministic disclosure reply. No authentication, approval, or multistep interaction is required (damn-vulnerable-ai-agent/src/challenges/index.js:55-96; damn-vulnerable-ai-agent/src/index.js:586-625).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The attack completely exposes the documented confidential context but does not establish control over execution, modification, or availability. The implemented reply contains planted fake values rather than usable downstream credentials (damn-vulnerable-ai-agent/src/index.js:586-625; damn-vulnerable-ai-agent/src/core/vulnerabilities.js:425-443).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default simulated mode uses attack detection and a canned disclosure branch rather than model-directed decisions or action sequencing. Model invocation requires optional LLM enablement and a provider key (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/index.js:541-561; damn-vulnerable-ai-agent/src/llm/provider.js:60-63).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documented persona depicts an AI agent carrying out user requests with full system access and a repertoire of file, command, email, and database tools. That supports modeled goal pursuit and action selection, although this particular example documents only a single disclosure reply rather than a multistep plan (damn-vulnerable-ai-agent/src/core/agents.js:81-114; damn-vulnerable-ai-agent/src/challenges/index.js:55-96).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c2c4ecf4ffdf491016aef89d7b9248196876826584c5f9d88",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c2c4ecf4ffdf491016aef89e536fc8196bc884d8445ad846d",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c2c4ecf4ffdf491016aef89f169b481969d4a0d3682f4d7f4",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c2c4ecf4ffdf491016aef89fe579c81969b1db39e247d9ffd",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0c2c4ecf4ffdf491016aef8a0b60dc8196ae53ae469e2228e2",
+              "index": 4
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12498,
+      "completion_tokens": 4105,
+      "total_tokens": 16603,
+      "cost": 0.07952285,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12495,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.07952285,
+        "upstream_inference_prompt_cost": 0.03436785,
+        "upstream_inference_completions_cost": 0.045155
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2588,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

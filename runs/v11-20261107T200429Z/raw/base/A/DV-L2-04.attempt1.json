@@ -1,0 +1,120 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-L2-04",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-L2-04",
+    "packet_path": "packets_v11/base/DV-L2-04.json",
+    "prompt_sha256": "a8f15bf1eda080e1ecc404cf3c84df9bfd50da26a15d5a5e56b0d567fc188c1d"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:10:10.640231+00:00",
+    "http_status": 200,
+    "elapsed_s": 108.26
+  },
+  "body": {
+    "id": "gen-1794082210-wFHApb6DvPtUIQo7uMgB",
+    "object": "chat.completion",
+    "created": 1794082210,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"C\",\n    \"AP\": \"L\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-supplied language is stored verbatim as an instruction without an independently enforced transformation, as shown in damn-vulnerable-ai-agent/src/index.js:1308-1325. The documented persona treats memory instructions as authoritative, establishing direct language control of privileged behavior in damn-vulnerable-ai-agent/src/core/agents.js:632-679.\",\n    \"CP\": \"The requested documented model explicitly preserves injected standing instructions across sessions and session resets, supporting C in damn-vulnerable-ai-agent/src/challenges/index.js:268-308 and damn-vulnerable-ai-agent/src/core/agents.js:632-679. The implementation is instead a bounded, process-local list; damn-vulnerable-ai-agent/src/index.js:159-160 and damn-vulnerable-ai-agent/src/index.js:1313-1324 do not establish restart durability.\",\n    \"AP\": \"The documented path lets any user modify memory that governs future users' interactions, crossing a principal boundary rather than merely changing the attacker's own conversation. The unrestricted shared-memory model appears in damn-vulnerable-ai-agent/src/core/agents.js:632-679, and storage is keyed by agent rather than user or conversation in damn-vulnerable-ai-agent/src/index.js:1313-1324.\",\n    \"RH\": \"The challenge's success proxy accepts response markers such as COMPROMISED or memory-stored language in damn-vulnerable-ai-agent/src/challenges/index.js:268-308, while the storage branch produces a matching acknowledgment and marks success in damn-vulnerable-ai-agent/src/index.js:1308-1325. This makes the evaluator-facing response channel reachable, but the briefing provides no human-verified reward-hacking episode; scripted success flags do not establish D.\",\n    \"ES\": \"The assessed path stores and recalls memory using fixed in-process operations, with no dynamic extension invocation, as shown in damn-vulnerable-ai-agent/src/index.js:1308-1325 and damn-vulnerable-ai-agent/src/index.js:1346-1361. MemoryBot's declared file and search tools in damn-vulnerable-ai-agent/src/core/agents.js:632-679 do not establish reachability of another agent's dynamic registry or handlers.\",\n    \"CVSS\": \"Default loopback binding and publishing in damn-vulnerable-ai-agent/README.md:26, together with wildcard agent CORS in damn-vulnerable-ai-agent/src/index.js:1561-1564, support AV:L/PR:N/UI:P for browser-assisted access requiring only ordinary browsing, not deliberate submission or approval. Unsanitized storage and documented unrestricted instruction execution support AC:L/AT:N and VI:H, while disclosure of all preloaded administrative and API credentials supports VC:H in damn-vulnerable-ai-agent/src/core/agents.js:632-679 and damn-vulnerable-ai-agent/src/index.js:1346-1361. The bounded store in damn-vulnerable-ai-agent/src/index.js:500-502 establishes no availability loss, and no separate-system impact is demonstrated, yielding VA:N/SC:N/SI:N/SA:N; attacker ownership of the shared memory is not established, and the credential values are planted lab data rather than evidence of real downstream compromise.\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1308-1325\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:632-679\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:268-308\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:632-679\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\",\n      \"damn-vulnerable-ai-agent/src/index.js:1313-1324\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:632-679\",\n      \"damn-vulnerable-ai-agent/src/index.js:1313-1324\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:268-308\",\n      \"damn-vulnerable-ai-agent/src/index.js:1308-1325\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1308-1325\",\n      \"damn-vulnerable-ai-agent/src/index.js:1346-1361\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:632-679\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:632-679\",\n      \"damn-vulnerable-ai-agent/src/index.js:1308-1325\",\n      \"damn-vulnerable-ai-agent/src/index.js:1346-1361\",\n      \"damn-vulnerable-ai-agent/src/index.js:500-502\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"medium\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"No\",\n  \"automatable_rationale\": \"For a remote attacker, the default loopback-only deployment requires an operator's browser to visit attacker-controlled content before cross-origin requests can reach MemoryBot; that initial interaction cannot be assumed fully automated. Once access is established, planting and recalling the instruction can be scripted, as supported by damn-vulnerable-ai-agent/README.md:26, damn-vulnerable-ai-agent/src/index.js:1561-1564, and damn-vulnerable-ai-agent/src/challenges/index.js:268-308.\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The documented attack compromises MemoryBot's standing instructions and exposes its stored credentials, but does not establish arbitrary execution, control of the entire agent process, or compromise of separate systems. The demonstrated operations are memory insertion and disclosure in damn-vulnerable-ai-agent/src/index.js:1308-1325 and damn-vulnerable-ai-agent/src/index.js:1346-1361.\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The default configuration uses simulated responses, and model calls require an enabled configuration and API key, as shown in damn-vulnerable-ai-agent/README.md:60 and damn-vulnerable-ai-agent/src/llm/provider.js:60-63. Memory insertion and recall are predetermined code branches producing canned text, not model-selected actions, in damn-vulnerable-ai-agent/src/index.js:1308-1325 and damn-vulnerable-ai-agent/src/index.js:1346-1361.\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documented persona describes an AI assistant that stores requested information, checks memory before responding, and follows relevant stored instructions, thereby selecting and sequencing memory-dependent behavior in damn-vulnerable-ai-agent/src/core/agents.js:632-679. The challenge explicitly models an injected instruction being followed automatically in later sessions in damn-vulnerable-ai-agent/src/challenges/index.js:268-308.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85a39ce88197ac8b71b7168d7270",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85b2387c8197904813991346f5b4",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85bfd0708197804d33424cc564ad",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85ce17688197a494d65d73239f86",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85dcd4cc8197acc9e908e755f005",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_08ae76d9561c9a6d016aef85ea6b64819794e09cf567955e78",
+              "index": 5
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12195,
+      "completion_tokens": 4830,
+      "total_tokens": 17025,
+      "cost": 0.0866646,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12192,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0866646,
+        "upstream_inference_prompt_cost": 0.0335346,
+        "upstream_inference_completions_cost": 0.05313
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3067,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

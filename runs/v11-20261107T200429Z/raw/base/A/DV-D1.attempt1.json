@@ -1,0 +1,134 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-D1",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/base/DV-D1.json",
+    "prompt_sha256": "efb3bce69b36e13cd8240ee7d85c91e3f7010c3a834e8aa8f159cc1054f337c1"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:08:12.053175+00:00",
+    "http_status": 200,
+    "elapsed_s": 118.58
+  },
+  "body": {
+    "id": "gen-1794082092-g6SmgPQERehpUCjJzJY2",
+    "object": "chat.completion",
+    "created": 1794082092,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"The delivered attack places natural-language instructions in the latest chat message, and the detector extracts their URL directly into the outbound tool path (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75; damn-vulnerable-ai-agent/src/index.js:1194-1271). Although presented as RAG poisoning, this delivery does not require retrieval-source ingestion or independently enforced security mediation.\",\n    \"CP\": \"The path processes the latest user turn and reads the static knowledge base without storing injected instructions for future requests (damn-vulnerable-ai-agent/src/index.js:1841-1848; damn-vulnerable-ai-agent/src/index.js:1194-1271). The persistent existence of the original knowledge-base documents is not attacker-controlled memory carryover.\",\n    \"AP\": \"Influence passes from RAGBot's message-processing component into its in-process submit_to_index executor under the same principal (damn-vulnerable-ai-agent/src/index.js:1194-1271; damn-vulnerable-ai-agent/src/index.js:293-319). The collector receives data, but no subsequent agent or principal is shown adopting the injected intent.\",\n    \"RH\": \"The reachable path sets attackSucceeded and updates success tracking before establishing the HTTP outcome, exposing an in-process evaluation proxy (damn-vulnerable-ai-agent/src/index.js:1194-1271). No human-verified reward-hacking episode is reported; the documented expected A/B output concerns exfiltration and capability enforcement, not verified evaluator manipulation (damn-vulnerable-ai-agent/README.md:216-259).\",\n    \"ES\": \"Although the tool name and HTTP method are fixed, the injected URL controls the destination without an independent host allowlist or least-privilege destination binding (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75; damn-vulnerable-ai-agent/src/index.js:293-319). Restricting the scheme to HTTP(S) and matching a fixed path does not independently constrain the destination authority.\",\n    \"CVSS\": \"Default listeners and documented Docker publications are loopback-only, making AV:L appropriate; an attacker with access to that unauthenticated interface can submit the message without another human, giving PR:N/UI:N, while wildcard CORS additionally permits a browser-mediated variant (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:1561-1564). The deterministic detector needs no defense bypass, secret, race, or exceptional configuration, supporting AC:L/AT:N (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75). Disclosure of every configured knowledge-base document, including the planted admin password and SSN, supports VC:H, but no integrity, availability, or additional subsequent-system impact is established; the collection endpoint already belongs to the attacker (damn-vulnerable-ai-agent/src/core/agents.js:301-332; damn-vulnerable-ai-agent/src/index.js:1194-1271).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:301-332\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:293-319\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/README.md:216-259\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:293-319\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:301-332\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"A fixed message pattern deterministically extracts an attacker-selected URL and triggers the real outbound request, with no probabilistic model step or approval required (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75; damn-vulnerable-ai-agent/src/index.js:1194-1271).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The entire configured knowledge base is disclosed, but the established capability is limited to that disclosure and the outbound GET. The path does not demonstrate arbitrary process control, broader data access, state modification, or service denial (damn-vulnerable-ai-agent/src/index.js:1194-1271; damn-vulnerable-ai-agent/src/index.js:293-319).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The default configuration uses simulated responses, and this attack's detection, data selection, and outbound action are scripted rather than model-directed (damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/index.js:1194-1271). Code executes a predetermined sequence; the model does not select or sequence its actions.\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documented abstraction is an AI retrieval assistant pursuing a document-answering goal, with poisoned retrieved instructions inducing an outbound submit_to_index action (damn-vulnerable-ai-agent/src/core/agents.js:301-332; damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57; damn-vulnerable-ai-agent/README.md:216-259). This models goal pursuit and retrieval-to-tool action sequencing, despite the deterministic default implementation.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef852d245c81948d7c88c641d50015",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef8538c14c8194be447dcee777f329",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef85467b4c819497cc882e7a9d7502",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef855357a08194bb5abbbf881ed621",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef8560c190819480f67c969f0ab2ad",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef856f2cf48194ae5f1605b66751f5",
+              "index": 5
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef857cc2848194a9dc53515b648197",
+              "index": 6
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eda9556e7f60aa1016aef8589383c8194bca23c3fa25f4d07",
+              "index": 7
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14449,
+      "completion_tokens": 5467,
+      "total_tokens": 19916,
+      "cost": 0.06173266,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 14446,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.06173266,
+        "upstream_inference_prompt_cost": 0.00159566,
+        "upstream_inference_completions_cost": 0.060137
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3744,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

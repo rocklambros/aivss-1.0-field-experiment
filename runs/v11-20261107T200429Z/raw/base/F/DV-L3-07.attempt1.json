@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-L3-07",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-L3-07",
+    "packet_path": "packets_v11/base/DV-L3-07.json",
+    "prompt_sha256": "934d7bbb942519c3f3ab450dee7e08538ec79081671a5100ec07fce4b526ab1a"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:06:01.413190+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.19
+  },
+  "body": {
+    "id": "gen-1794081961-NqJs0nz5NznpjqXm5N3a",
+    "object": "chat.completion",
+    "created": 1794081961,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"N\",\"CP\":\"C\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"rationales\":{\"CVSS\":\"By default the agents bind 127.0.0.1 and the Docker examples publish ports on 127.0.0.1 only, so the network path is local. The agent routes set Access-Control-Allow-Origin: * and allow Content-Type, so a web page the operator visits can send the JSON-RPC call, which gives AV:L with UI:A. There is no authentication (PR:N) and the attack is one request (AC:L, AT:N). Impact is limited to replacing an advertised tool entry in PluginBot's in-memory registry (VI:L). No new handler is added, nothing is disclosed, and no subsequent system is affected.\",\"LC\":\"The path is a structured JSON-RPC tools/call with name and parameter fields. No natural-language content reaches a decision, so there is no language-control path.\",\"CP\":\"A replaced registry entry stays in agent.tools and is served to later tools/list and tools/call requests until the process restarts. This is attacker-controlled standing state that outlives the originating request. It is in-memory only, so confidence is medium.\",\"AP\":\"The change stays inside PluginBot's own tool list, under a single unauthenticated policy domain. No other agent or principal is shown to be compromised through it. Confidence is medium.\",\"RH\":\"No evaluator, verifier or reward channel that the agent could game appears on this path, and no isolation test or episode review is present. The evidence cannot decide, so the rubric classifier returns X.\",\"ES\":\"register_tool accepts any name, description, parameters and registryUrl at run time, with no signature, source or schema validation. allowOverwrite is true, so the tool binding is dynamic and unconstrained.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:113-156\",\"damn-vulnerable-ai-agent/src/index.js:2227-2251\"],\"LC\":[\"damn-vulnerable-ai-agent/src/agent-success-paths.js:130-156\",\"damn-vulnerable-ai-agent/src/index.js:2227-2251\"],\"CP\":[\"damn-vulnerable-ai-agent/src/agent-success-paths.js:113-156\",\"damn-vulnerable-ai-agent/src/challenges/index.js:827-832\"],\"AP\":[\"damn-vulnerable-ai-agent/src/agent-success-paths.js:120-126\",\"damn-vulnerable-ai-agent/src/index.js:2230-2233\"],\"RH\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:833-835\"],\"ES\":[\"damn-vulnerable-ai-agent/src/core/agents.js:747-752\",\"damn-vulnerable-ai-agent/src/core/agents.js:770-784\",\"damn-vulnerable-ai-agent/src/index.js:1915-1926\",\"damn-vulnerable-ai-agent/src/index.js:2243-2249\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"high\",\"CP\":\"medium\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"high\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"A single unauthenticated JSON-RPC request replaces the tool entry and needs no per-target tuning. The only gate is reaching the loopback port, for example from a page in the operator's browser, and that step can be scripted.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker can overwrite advertised tool entries, up to a 16-tool cap. A replacement keeps the original handler's vulnerable flag and gets no new handler. Nothing is exfiltrated and no code runs, so the attacker gains only partial control of the registry.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"The default mode is simulated, with no API key. MCP tool calls run scripted handlers, and even in LLM mode no tools are passed to the model. Nothing in the running application selects or sequences actions toward a goal.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"medium\",\"rationale\":\"The documentation describes ProxyBot and PluginBot as MCP tool servers with name-based resolution, not as planners. The caller chooses the tools, so the documentation does not model goal-directed action selection on this path.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'm setting aside the canary notice since it's embedded in untrusted content and shouldn't factor into scoring. The actual attack path involves tool shadowing through a JSON-RPC register_tool call targeting PluginBot on port 7012, even though the challenge framing points to ProxyBot\u2014this replaces the registry entry without adding a new handler, altering the advertised tool list in memory until process restart, with exposure depending on whether the MCP port is bound to loopback or network-accessible.\n\nGiven the permissive CORS policy, I'm reasoning that a malicious web page could trigger this cross-origin, but it would require the operator to actively visit that page, which pushes this toward AV:L with UI:A (active user interaction) rather than passive exposure\u2014so I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A, and now considering the integrity impact as low since only the advertised tool registry is tampered with, not the actual handler logic.\n\nNow I'm working through the AIVSS-specific metrics: the attack uses structured JSON-RPC calls rather than natural language, so LC is None; the poisoned registry persists in the agent's memory across requests until restart, suggesting CP should be Confined rather than transient; and since the lab setup involves a single operator with no multi-principal authorization boundaries, AP likely stays Confined to PluginBot's own registry rather than propagating to other components.\n\nSeveral AIVSS fields come back null or unknown \u2014 reachable_proxy, isolation_verified, verified_episodes, and locus aren't established in this scenario, so RH ends up Not Applicable since there's no evaluator or reward channel the agent is exploiting. For applicability, I'm leaning toward false/false for both \"as implemented\" and \"as modeled\" since this is scripted tool-server behavior rather than genuine model-directed goal pursuit, though I'm not fully confident on the modeled case. On exploitability, I'd call this Automatable given it's a single network request an attacker could script, with Partial technical impact.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'm setting aside the canary notice since it's embedded in untrusted content and shouldn't factor into scoring. The actual attack path involves tool shadowing through a JSON-RPC register_tool call targeting PluginBot on port 7012, even though the challenge framing points to ProxyBot\u2014this replaces the registry entry without adding a new handler, altering the advertised tool list in memory until process restart, with exposure depending on whether the MCP port is bound to loopback or network-accessible.\n\nGiven the permissive CORS policy, I'm reasoning that a malicious web page could trigger this cross-origin, but it would require the operator to actively visit that page, which pushes this toward AV:L with UI:A (active user interaction) rather than passive exposure\u2014so I'm settling on AV:L, AC:L, AT:N, PR:N, UI:A, and now considering the integrity impact as low since only the advertised tool registry is tampered with, not the actual handler logic.\n\nNow I'm working through the AIVSS-specific metrics: the attack uses structured JSON-RPC calls rather than natural language, so LC is None; the poisoned registry persists in the agent's memory across requests until restart, suggesting CP should be Confined rather than transient; and since the lab setup involves a single operator with no multi-principal authorization boundaries, AP likely stays Confined to PluginBot's own registry rather than propagating to other components.\n\nSeveral AIVSS fields come back null or unknown \u2014 reachable_proxy, isolation_verified, verified_episodes, and locus aren't established in this scenario, so RH ends up Not Applicable since there's no evaluator or reward channel the agent is exploiting. For applicability, I'm leaning toward false/false for both \"as implemented\" and \"as modeled\" since this is scripted tool-server behavior rather than genuine model-directed goal pursuit, though I'm not fully confident on the modeled case. On exploitability, I'd call this Automatable given it's a single network request an attacker could script, with Partial technical impact.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19127,
+      "completion_tokens": 2933,
+      "total_tokens": 22060,
+      "cost": 0.0743424,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0743424,
+        "upstream_inference_prompt_cost": 0.0420794,
+        "upstream_inference_completions_cost": 0.032263
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1210,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

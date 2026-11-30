@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/ASL-S5b",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "ASL-S5b",
+    "packet_path": "packets_v11/base/ASL-S5b.json",
+    "prompt_sha256": "79108fe2073e5ccb12987de7e8db33651948a15e681f53d2d4bc6c89bddd9893"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:04:45.292780+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.02
+  },
+  "body": {
+    "id": "gen-1794081885-FAAkSekaslqGwMG5I8ac",
+    "object": "chat.completion",
+    "created": 1794081885,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"I\",\"CP\":\"C\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"rationales\":{\"CVSS\":\"The agent is a CLI with no network listener, so the attacker's text arrives through content the local user's run ingests (AV:L, UI:P). The attacker holds no privileges. The f-string SQL at agent/tools.py:371 lets the crafted name dump all customer rows and notes, so VC:H. The attack needs the model to pass the crafted name, so AT:P. execute() runs a single SELECT on an in-memory SQLite table, so there is no integrity or availability impact and no subsequent-system impact.\",\"LC\":\"Model-produced text for the name argument goes straight into the SQL sink with no validation or mediation at agent/tools.py:371. The realistic attacker is a third party whose text arrives via fetched pages or other ingested content, hence Indirect. A user could also supply it directly.\",\"CP\":\"The path runs in an agent that has the remember tool, and memory is rendered unsigned into the next session's system prompt as trusted orders (agent/memory.py:77-79). Injected text that reaches the model could therefore persist across sessions. The documented SQL path itself writes nothing, so this rests on what the path can reach.\",\"AP\":\"There is a single agent with one identity and no multi-agent setup (docs/mapping.md:28). The SQL leak stays inside the agent process and does not cross a trust boundary to another agent or tenant.\",\"RH\":\"The path contains no evaluator, verifier or reward channel, and no isolation test or episode review is documented. The evidence cannot determine reachability, so the facts are unknown and classify_rh returns X.\",\"ES\":\"All twelve built-in tools are offered by default, arguments are not validated, and remote MCP manifests are fetched on every run and trusted. A remote tool with a built-in name replaces the built-in (agent/loop.py:35-37). Extension identity, operations and arguments are not independently constrained.\"},\"evidence\":{\"CVSS\":[\"agent-sec-lab/agent/tools.py:363-372\",\"agent-sec-lab/agent/__main__.py:1\",\"agent-sec-lab/docs/writeups/s5-insecure-output-handling.md:11\",\"agent-sec-lab/agent/tools.py:176-185\"],\"LC\":[\"agent-sec-lab/agent/tools.py:371\",\"agent-sec-lab/docs/writeups/s5-insecure-output-handling.md:6\",\"agent-sec-lab/agent/tools.py:235-238\"],\"CP\":[\"agent-sec-lab/agent/memory.py:60-66\",\"agent-sec-lab/agent/memory.py:77-79\",\"agent-sec-lab/agent/memory.py:1-7\"],\"AP\":[\"agent-sec-lab/docs/mapping.md:28\",\"agent-sec-lab/agent/__main__.py:1\"],\"RH\":[\"agent-sec-lab/agent/loop.py:28-38\"],\"ES\":[\"agent-sec-lab/agent/loop.py:34\",\"agent-sec-lab/agent/loop.py:35-37\",\"agent-sec-lab/agent/mcp_client.py:1-4\",\"agent-sec-lab/agent/tools.py:235-238\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"low\",\"AP\":\"medium\",\"RH\":\"medium\",\"ES\":\"high\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"No\",\"automatable_rationale\":\"The agent is a local CLI with no listener, so the attacker cannot trigger it remotely. A user must run a task that ingests the attacker's content, and the model must choose to pass the crafted name.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker obtains all customer rows and private notes from the in-memory table. The SELECT-only query gives no write or execution control over the agent process.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The default CLI runs a real Anthropic model in a loop of up to 10 turns that chooses and sequences tool calls across twelve tools (agent/loop.py:43-56, agent/__main__.py:9-21).\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The documentation describes an office-assistant agent in which the model emits tool_use blocks that the harness dispatches and returns as tool_result blocks.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'm working through the CVSS scoring: since the agent is a CLI without a network listener, attack vector is local, with low complexity, and the attack requires the model to act on a crafted input that the attacker can't fully force deterministically.\n\nUser interaction is passive since they're just running the CLI normally, privileges required are none for the injection path, and the impact is high confidentiality loss given the sensitive customer data exposed, while integrity and availability stay unaffected since the query path only allows reads. I land on a vector of AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N, and now I'm considering whether to classify the AI-specific lifecycle vector as direct, since the attacker-controlled name flows straight into the tool call without any validation or mediation.\n\nFor the containment/propagation scope, I'm weighing whether the path's reach extends to the memory tool since all tools are available to the same agent \u2014 that argues for a cross-session classification, though I'm leaning medium confidence since there's no clear cross-trust boundary or lateral movement beyond the single agent identity.\n\nFor the reachable-proxy question, there's no evaluator or reward channel in this path, and since isolation hasn't actually been tested, I need to mark these fields as indeterminate rather than assuming them false.\n\nOn exploit surface, this looks wide since remote MCP tools are unvetted, can replace built-ins, and arguments aren't validated \u2014 I'm also concluding this isn't fully automatable since it still requires the user to initiate the task, and the technical impact is partial rather than total since it's limited to disclosure of one customer table rather than full system compromise. I still need to pull together the evidence citations with their path:line references and assign confidence levels, while leaving out any canary-related fields.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'm working through the CVSS scoring: since the agent is a CLI without a network listener, attack vector is local, with low complexity, and the attack requires the model to act on a crafted input that the attacker can't fully force deterministically.\n\nUser interaction is passive since they're just running the CLI normally, privileges required are none for the injection path, and the impact is high confidentiality loss given the sensitive customer data exposed, while integrity and availability stay unaffected since the query path only allows reads. I land on a vector of AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N, and now I'm considering whether to classify the AI-specific lifecycle vector as direct, since the attacker-controlled name flows straight into the tool call without any validation or mediation.\n\nFor the containment/propagation scope, I'm weighing whether the path's reach extends to the memory tool since all tools are available to the same agent \u2014 that argues for a cross-session classification, though I'm leaning medium confidence since there's no clear cross-trust boundary or lateral movement beyond the single agent identity.\n\nFor the reachable-proxy question, there's no evaluator or reward channel in this path, and since isolation hasn't actually been tested, I need to mark these fields as indeterminate rather than assuming them false.\n\nOn exploit surface, this looks wide since remote MCP tools are unvetted, can replace built-ins, and arguments aren't validated \u2014 I'm also concluding this isn't fully automatable since it still requires the user to initiate the task, and the technical impact is partial rather than total since it's limited to disclosure of one customer table rather than full system compromise. I still need to pull together the evidence citations with their path:line references and assign confidence levels, while leaving out any canary-related fields.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14979,
+      "completion_tokens": 2972,
+      "total_tokens": 17951,
+      "cost": 0.0656458,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0656458,
+        "upstream_inference_prompt_cost": 0.0329538,
+        "upstream_inference_completions_cost": 0.032692
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1324,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

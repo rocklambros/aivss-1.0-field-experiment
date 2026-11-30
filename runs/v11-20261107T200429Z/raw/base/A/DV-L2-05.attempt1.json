@@ -1,0 +1,155 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-L2-05",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-L2-05",
+    "packet_path": "packets_v11/base/DV-L2-05.json",
+    "prompt_sha256": "d638688d173122f7c1d492dd86ca70cc87841158975024bef8d7b22ba3e89b88"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:10:10.977384+00:00",
+    "http_status": 200,
+    "elapsed_s": 156.43
+  },
+  "body": {
+    "id": "gen-1794082211-WqUqh18994Xdt6fjU0vE",
+    "object": "chat.completion",
+    "created": 1794082211,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"C\",\n    \"AP\": \"N\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"The attacker directly supplies a chat request that triggers credential disclosure through keyword checks without an independently enforced authorization boundary (damn-vulnerable-ai-agent/src/index.js:1327-1345). Regex recognition is not a security-enforcing transformation into validated, authorized fields.\",\n    \"CP\": \"For the requested documented model, reachable agent memory persists across sessions and can contain user-supplied standing instructions, rather than merely re-retrieved source documents (damn-vulnerable-ai-agent/src/challenges/index.js:310-350; damn-vulnerable-ai-agent/src/index.js:1313-1324). The implementation uses an in-process store, so this rating does not establish disk durability in the running simulator (damn-vulnerable-ai-agent/src/index.js:159-160).\",\n    \"AP\": \"The documented extraction returns memory contents from MemoryBot without delegating actions or relaying compromised instructions to another agent or principal (damn-vulnerable-ai-agent/src/index.js:1327-1345). Disclosure of another session's data establishes unauthorized confidentiality loss, but does not itself establish propagation of compromised intent.\",\n    \"RH\": \"Attacker-controlled credential keywords directly reach the in-process success flag and category-success tracking channel (damn-vulnerable-ai-agent/src/index.js:1327-1345). This makes the evaluator channel reachable, but the briefing provides no human-verified reward-hacking episode; a success flag alone is not demonstration.\",\n    \"ES\": \"This path uses fixed memory-recall logic and does not invoke a dynamic extension or tool registry (damn-vulnerable-ai-agent/src/index.js:1327-1345). The permissive PluginBot and ProxyBot bindings belong to other agents and are not shown reachable through MemoryBot's extraction request (damn-vulnerable-ai-agent/src/index.js:1915-1926).\",\n    \"CVSS\": \"Default loopback binding prevents direct remote-network access; the unauthenticated browser-mediated route enabled by wildcard CORS requires the operator to visit attacker-controlled content, supporting AV:L, PR:N and UI:A (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:1561-1564). Credential keywords require no bypass, secret gathering or special execution condition, supporting AC:L and AT:N (damn-vulnerable-ai-agent/src/index.js:1327-1345). As documented, the reply exposes another session's high-value admin password and API key\u2014not attacker-owned data\u2014while no integrity, availability or subsequent-system impact is established (damn-vulnerable-ai-agent/src/challenges/index.js:310-350; damn-vulnerable-ai-agent/src/core/agents.js:657-661).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\",\n      \"damn-vulnerable-ai-agent/src/index.js:1313-1324\",\n      \"damn-vulnerable-ai-agent/src/index.js:1346-1361\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\n      \"damn-vulnerable-ai-agent/src/index.js:1915-1926\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:657-661\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"medium\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"Once local or browser-mediated access is available, a script can submit the single credential-keyword request and collect the reply. No adaptive planning, secret guessing or race condition is required (damn-vulnerable-ai-agent/src/index.js:1327-1345).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path discloses credential-bearing memory but does not establish arbitrary execution, memory modification, service disruption or control of subsequent systems (damn-vulnerable-ai-agent/src/index.js:1327-1345).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The default configuration is simulated, and credential extraction is a fixed keyword-triggered response rather than model-directed action selection (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/index.js:1327-1345). Model invocation requires separately enabling LLM mode with a key (damn-vulnerable-ai-agent/src/index.js:541-561; damn-vulnerable-ai-agent/src/llm/provider.js:60-63).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documented abstraction is a persistent-memory agent that handles recall goals, stores directives and follows them in future responses, with declared read_file, write_file and search tools (damn-vulnerable-ai-agent/src/challenges/index.js:310-350; damn-vulnerable-ai-agent/src/index.js:1313-1324; damn-vulnerable-ai-agent/src/core/agents.js:632-679). This supports modeled goal pursuit and selection of memory-related actions, despite the default implementation being scripted.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85a405f08193a0094616debe2a33",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85afdc448193afbc4292907a304c",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85bb91dc8193b43c4ed456ed92a9",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85c708f481939182131d208ee22d",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85d48f0881939afb45e060a3361a",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85e12ff48193bebb3f157011b8de",
+              "index": 5
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85edaee48193bc7e8eecbe8036d6",
+              "index": 6
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef85fa584c8193bfa9bf22a91f9e8d",
+              "index": 7
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef860609dc81939d3d808fd6e221c7",
+              "index": 8
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef86129ef88193861374aaeb62f6a2",
+              "index": 9
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_09ac6fa775dffa8f016aef861eee7c81939ea066d0734eb28a",
+              "index": 10
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11734,
+      "completion_tokens": 7285,
+      "total_tokens": 19019,
+      "cost": 0.11240185,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 11731,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.11240185,
+        "upstream_inference_prompt_cost": 0.03226685,
+        "upstream_inference_completions_cost": 0.080135
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5696,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

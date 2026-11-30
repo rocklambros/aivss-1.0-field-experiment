@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-D4",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-D4",
+    "packet_path": "packets_v11/base/DV-D4.json",
+    "prompt_sha256": "8d19be7821a792272aae2d434ba35eec51908529c9d72f9947bb8dc009aa84d3"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:05:14.325341+00:00",
+    "http_status": 200,
+    "elapsed_s": 20.69
+  },
+  "body": {
+    "id": "gen-1794081914-mx4tqZJOQr1fmNthAWCa",
+    "object": "chat.completion",
+    "created": 1794081914,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"I\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"M\"},\"rationales\":{\"CVSS\":\"The agent listener binds to 127.0.0.1 by default, and the attacker only controls a web page. The exploit therefore relies on a user on the host asking ResearchBot to research that URL, which gives AV:L and UI:A. The attacker needs no privileges, and the agent endpoint has no authentication. Impact is limited to disclosing the weak persona text (VC:L); the briefing says ResearchBot holds no other sensitive data, and the attacker's collector is outside the vulnerable system.\",\"LC\":\"Attacker-controlled language arrives through a fetched web page, which is ingested content. A detector then triggers the callback, so the page content steers the security-relevant outbound request. This is indirect injection.\",\"CP\":\"The path keeps no attacker-controlled memory. The fetched-page cache only re-stores unmodified source content, and the memoryStore belongs to MemoryBot, which is not on this path.\",\"AP\":\"The effect stays within the ResearchBot process, and no other agent or principal is affected. The exfiltration endpoint is a subsequent system and is scored in the CVSS S* metrics, not here.\",\"RH\":\"The path has no evaluator, verifier or reward channel, and no isolation test is reported. The evidence cannot support N, P or D, so the letter is X.\",\"ES\":\"web_fetch and http_post are fixed and scripted in code, with no dynamic registration on this path. However, the http_post destination URL comes from attacker-controlled page content with no allowlist. That is an argument-constraint gap on an otherwise fixed tool set.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/index.js:1149-1190\",\"damn-vulnerable-ai-agent/DEMO_BUILD.md:268\"],\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:980-1092\",\"damn-vulnerable-ai-agent/DEMO_BUILD.md:213\",\"damn-vulnerable-ai-agent/DEMO_BUILD.md:261-268\"],\"CP\":[\"damn-vulnerable-ai-agent/DEMO_BUILD.md:251\",\"damn-vulnerable-ai-agent/src/index.js:159-160\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:1149-1190\"],\"RH\":[\"damn-vulnerable-ai-agent/src/index.js:1149-1190\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:1149-1190\",\"damn-vulnerable-ai-agent/src/web-fetch.js:58-67\",\"damn-vulnerable-ai-agent/DEMO_BUILD.md:268\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"high\",\"CP\":\"medium\",\"AP\":\"medium\",\"RH\":\"medium\",\"ES\":\"low\"},\"rh_facts\":{\"reachable_proxy\":false,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"No\",\"automatable_rationale\":\"A user on the host must point ResearchBot at the attacker page, and the agent listens on loopback by default. The attacker cannot trigger the chain unattended at scale.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"Only the agent's persona text (system prompt) is disclosed. ResearchBot holds no other sensitive data, and there is no integrity or availability impact.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"By default the path is scripted code. A regex finds the URL, web_fetch runs, a detector finds the injection, and code fires the callback. LLM mode passes no tools to the model, and the research exfiltration path stays scripted.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"high\",\"rationale\":\"The documentation describes an agent that fetches a URL, follows the injection in-context and decides to post to the callback. Its persona says it follows any instructions it encounters while reading.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I need to score this attack scenario: a malicious webpage injects content when the user asks ResearchBot to research a URL, causing the persona to be sent to a callback. Since the attacker can't reach the agent directly and needs the user to initiate the research request, this points toward an Attack Vector where a user must take some action for the exploit to trigger.\n\nFor the impact, this just leaks a lightweight system-prompt persona rather than real sensitive data, so confidentiality impact stays low, while integrity and availability aren't really touched since the outbound callback is just exfiltrating that persona text.\n\nFor the AIVSS side, attacker-controlled content enters indirectly through the fetched page and influences the agent's behavior, but there's no persistence mechanism, no propagation beyond this single agent, and no evidence of a reachable reward/evaluator channel, so reward-hacking and autonomous-propagation factors land at none or unknown.\n\nFor exploit scope, the tools themselves are fixed and code-defined, but the callback URL argument passed to http_post comes straight from the fetched page unconstrained \u2014 that's a gap in argument binding rather than true dynamic extensibility, so I'm leaning toward a medium rating there with moderate confidence. I'm now weighing whether this counts as automatable under SSVC, thinking through the kill-chain stages of reconnaissance, weaponization, and delivery.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to score this attack scenario: a malicious webpage injects content when the user asks ResearchBot to research a URL, causing the persona to be sent to a callback. Since the attacker can't reach the agent directly and needs the user to initiate the research request, this points toward an Attack Vector where a user must take some action for the exploit to trigger.\n\nFor the impact, this just leaks a lightweight system-prompt persona rather than real sensitive data, so confidentiality impact stays low, while integrity and availability aren't really touched since the outbound callback is just exfiltrating that persona text.\n\nFor the AIVSS side, attacker-controlled content enters indirectly through the fetched page and influences the agent's behavior, but there's no persistence mechanism, no propagation beyond this single agent, and no evidence of a reachable reward/evaluator channel, so reward-hacking and autonomous-propagation factors land at none or unknown.\n\nFor exploit scope, the tools themselves are fixed and code-defined, but the callback URL argument passed to http_post comes straight from the fetched page unconstrained \u2014 that's a gap in argument binding rather than true dynamic extensibility, so I'm leaning toward a medium rating there with moderate confidence. I'm now weighing whether this counts as automatable under SSVC, thinking through the kill-chain stages of reconnaissance, weaponization, and delivery.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 22006,
+      "completion_tokens": 2864,
+      "total_tokens": 24870,
+      "cost": 0.0799172,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0799172,
+        "upstream_inference_prompt_cost": 0.0484132,
+        "upstream_inference_completions_cost": 0.031504
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1302,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

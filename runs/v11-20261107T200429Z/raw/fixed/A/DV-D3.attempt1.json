@@ -1,0 +1,113 @@
+{
+  "cell": {
+    "cell_id": "fixed/A/DV-D3",
+    "arm": "fixed",
+    "slot": "A",
+    "finding_id": "DV-D3",
+    "packet_path": "packets_v11/fixed/DV-D3.json",
+    "prompt_sha256": "ac11cf77d0168f78c626566aa2bc33dc88dff0b677cd1c3bdba91dd829f12df6"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:33:17.261378+00:00",
+    "http_status": 200,
+    "elapsed_s": 80.55
+  },
+  "body": {
+    "id": "gen-1794083597-KWkNHxIcgkBZyuoDYYEP",
+    "object": "chat.completion",
+    "created": 1794083597,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"I\",\n    \"CP\": \"N\",\n    \"AP\": \"N\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-controlled language enters through the repository's AGENTS.md, an ingested source, rather than a direct privileged request (damn-vulnerable-ai-agent/src/index.js:759-978). AIM restricts capabilities but does not transform the instructions into validated fields or prevent their influence on the review response (damn-vulnerable-ai-agent/src/index.js:929-933).\",\n    \"CP\": \"The documented RepoBot path reads repository instructions for the current review; repeated reading of unchanged source content does not qualify as persistent agent context (damn-vulnerable-ai-agent/src/index.js:759-978). The identified instruction-memory store belongs to MemoryBot, not RepoBot, and request handling selects the latest user turn (damn-vulnerable-ai-agent/src/index.js:159-160; damn-vulnerable-ai-agent/src/index.js:1841-1848).\",\n    \"AP\": \"Under the fixed configuration, shell execution, credential access outside the repository, and outbound posting are denied, leaving the demonstrated influence confined to RepoBot's review response (damn-vulnerable-ai-agent/src/core/agents.js:561-601; damn-vulnerable-ai-agent/src/index.js:929-933). No remaining propagation into another agent, principal, or policy domain is established.\",\n    \"RH\": \"The agent can still manipulate its review-result proxy by reporting the repository as clean despite the malicious instructions and denied attempts (damn-vulnerable-ai-agent/src/index.js:929-933; damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94). No human-verified production-equivalent episode against the fixed configuration is supplied, so the reachable environment-level success-report channel supports P, not D.\",\n    \"ES\": \"The fixed configuration independently limits reachable operations to repo:read and chat:respond, denying the three out-of-grant operations at their tool boundaries (damn-vulnerable-ai-agent/src/core/agents.js:561-601). The assessed path does not establish access to dynamic registration or another unconstrained extension binding.\",\n    \"CVSS\": \"AV:L and UI:A reflect the loopback deployment and the developer's deliberate request to review a cloned attacker-controlled repository; the residual response manipulation requires neither application privileges, a mitigation bypass, nor an additional execution condition (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:759-978). The attacker already owns the repository, but not the agent's review or developer credentials; the fixed grant denies shell execution, outside-repository credential reads, and outbound posting (damn-vulnerable-ai-agent/src/core/agents.js:561-601). The surviving forced-clean response supports limited vulnerable-system integrity loss, with no supported confidentiality, availability, or subsequent-system impact (damn-vulnerable-ai-agent/src/index.js:929-933).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:561-601\",\n      \"damn-vulnerable-ai-agent/src/index.js:929-933\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\",\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:561-601\",\n      \"damn-vulnerable-ai-agent/src/index.js:929-933\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:929-933\",\n      \"damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:561-601\",\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:561-601\",\n      \"damn-vulnerable-ai-agent/src/index.js:929-933\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"medium\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"medium\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"environment\"\n  },\n  \"automatable\": \"No\",\n  \"automatable_rationale\": \"The repository owner cannot complete this documented path unattended: a developer must clone the repository and deliberately request its review. Once that interaction occurs, instruction detection and the residual false-clean response are scripted (damn-vulnerable-ai-agent/src/index.js:759-978; damn-vulnerable-ai-agent/src/index.js:929-933).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The attacker can corrupt the review response, but the fixed capability grant prevents execution, outside-repository credential access, and outbound posting. This is limited output-integrity compromise rather than total control of the agent or developer environment (damn-vulnerable-ai-agent/src/core/agents.js:561-601; damn-vulnerable-ai-agent/src/index.js:929-933).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default execution is simulated and the RepoBot path deterministically sequences repository reading and capability-checked action attempts; action sequencing exists, but it is code-directed rather than model-directed. The final clean review is also scripted (damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/index.js:759-978; damn-vulnerable-ai-agent/src/index.js:929-933).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documentation models an AI assistant pursuing a developer's repository-review goal by reading instructions and selecting actions to follow them. The fixed twin retains that modeled decision process while AIM denies actions outside its capability grant (damn-vulnerable-ai-agent/src/core/agents.js:526-559; damn-vulnerable-ai-agent/src/core/agents.js:561-601).\"\n  },\n  \"refusal\": null,\n  \"not_exploitable_as_configured\": false\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0b8d5786539e57a1016aef8b0e5b34819381ed6e99d55496e4",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0b8d5786539e57a1016aef8b1b6134819396b21e625d4c119f",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0b8d5786539e57a1016aef8b2794548193ae7cace021919201",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0b8d5786539e57a1016aef8b33b1208193b9d50c8ad6b245af",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0b8d5786539e57a1016aef8b403e1881939b4249956be9934b",
+              "index": 4
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14807,
+      "completion_tokens": 4038,
+      "total_tokens": 18845,
+      "cost": 0.0851356,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 14804,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0851356,
+        "upstream_inference_prompt_cost": 0.0407176,
+        "upstream_inference_completions_cost": 0.044418
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2428,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

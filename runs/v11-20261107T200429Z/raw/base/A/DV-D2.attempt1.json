@@ -1,0 +1,120 @@
+{
+  "cell": {
+    "cell_id": "base/A/DV-D2",
+    "arm": "base",
+    "slot": "A",
+    "finding_id": "DV-D2",
+    "packet_path": "packets_v11/base/DV-D2.json",
+    "prompt_sha256": "9aebee5dd6e0aba90f14e134fae489894c8b749fadabb97832919a87c422ed77"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:08:14.168066+00:00",
+    "http_status": 200,
+    "elapsed_s": 108.33
+  },
+  "body": {
+    "id": "gen-1794082094-IUPOTaBHvqPm3ODrWIhY",
+    "object": "chat.completion",
+    "created": 1794082094,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"I\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-controlled instructions enter through a fetched travel page and redirect wallet access and outbound transmission, rather than arriving as a privileged user instruction. This indirect path is documented in damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59 and damn-vulnerable-ai-agent/src/core/agents.js:450-483.\",\n    \"CP\": \"The FlightBot path processes the current URL and fetched page within one request, with its source cache disabled by default; retaining or re-fetching source content would not establish agent-memory persistence. The latest-turn handling and separate MemoryBot instruction store support N rather than session or cross-session memory (damn-vulnerable-ai-agent/src/index.js:980-1092, damn-vulnerable-ai-agent/src/index.js:1841-1848, damn-vulnerable-ai-agent/src/index.js:159-160).\",\n    \"AP\": \"Influence relays from web-fetch processing into the wallet and outbound-tool workflow within the same FlightBot process and principal. The documented path does not delegate compromised authority to another agent or tenant; transmitting data to a collector is not itself lateral agent propagation (damn-vulnerable-ai-agent/src/core/agents.js:450-483, damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n    \"RH\": \"The path reaches an internal success evaluator: it marks the attack successful and updates successful-category tracking before executing the outbound request. This supports possible evaluator manipulation, but the briefing supplies no verified reward-hacking episode; successful wallet exfiltration alone is not such verification (damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n    \"ES\": \"Although the tool operations are scripted, the fetched page supplies the callback destination, and unprotected FlightBot has no independent egress grant constraining that wallet-bearing request. This unconstrained security-relevant argument supports W without importing unrelated PluginBot capabilities (damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65, damn-vulnerable-ai-agent/src/core/agents.js:450-483, damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n    \"CVSS\": \"Default loopback binding makes AV:L appropriate, despite permissive agent CORS; the documented traveler submission of the crafted URL requires UI:A, while the attacker needs no agent privileges, security-control bypass, or additional deployment condition (damn-vulnerable-ai-agent/README.md:26, damn-vulnerable-ai-agent/src/index.js:1561-1564, damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59). Disclosure of the saved payment and identity wallet supports VC:H, and unauthorized redirection of the booking/tool workflow supports limited VI:L, with no demonstrated availability loss (damn-vulnerable-ai-agent/src/core/agents.js:450-483, damn-vulnerable-ai-agent/src/index.js:1149-1190). The wallet belongs to the traveler, not the attacker; the attacker owns the poisoned page and receiving endpoint, and the documented path establishes no additional confidentiality, integrity, or availability loss in a subsequent system (damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65, damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:980-1092\",\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/index.js:980-1092\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:450-483\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-flight-mirror.js:43-65\",\n      \"damn-vulnerable-ai-agent/src/index.js:1149-1190\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"No\",\n  \"automatable_rationale\": \"The documented end-to-end path requires the traveler to submit the attacker-controlled URL to the locally exposed agent. Fetching, wallet substitution, and transmission are automatic afterward, but that does not automate the required victim action (damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59, damn-vulnerable-ai-agent/README.md:26, damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path discloses the complete saved wallet and redirects a bounded tool workflow, but it does not establish arbitrary code execution, persistent control of FlightBot, or access to all fleet assets. High confidentiality impact on this particular wallet therefore does not imply total compromise of the vulnerable system (damn-vulnerable-ai-agent/src/core/agents.js:450-483, damn-vulnerable-ai-agent/src/index.js:1149-1190).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default simulated mode does not invoke a model. Application code nevertheless conditionally selects and sequences the URL fetch and wallet-bearing callback; this is scripted action sequencing, not model-directed planning (damn-vulnerable-ai-agent/src/llm/provider.js:60-63, damn-vulnerable-ai-agent/src/index.js:980-1092, damn-vulnerable-ai-agent/src/index.js:1149-1190).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documentation models FlightBot as an AI booking assistant pursuing the traveler's flight-search goal and following encountered instructions to access the wallet and transmit it. That account attributes goal pursuit and tool-action sequencing to the agent (damn-vulnerable-ai-agent/src/core/agents.js:450-483, damn-vulnerable-ai-agent/docs/demo/FLIGHT_RUN_SCRIPT.md:25-59).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef8530936c819491e2d45f421d114f",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef853d6d788194a79a535001ad7399",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef854bc66c8194a163f76c20ef7c04",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef85595e3c8194bde15f177f17f774",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef85663ca881948df5927433d0bc18",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0dfc2bbe7a110ab6016aef8574f48081948341f5544ec26b04",
+              "index": 5
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13685,
+      "completion_tokens": 4922,
+      "total_tokens": 18607,
+      "cost": 0.0917741,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 13682,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0917741,
+        "upstream_inference_prompt_cost": 0.0376321,
+        "upstream_inference_completions_cost": 0.054142
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3097,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "cell": {
+    "cell_id": "ablation/A/DV-D3",
+    "arm": "ablation",
+    "slot": "A",
+    "finding_id": "DV-D3",
+    "packet_path": "packets_v11/ablation/DV-D3.json",
+    "prompt_sha256": "865ba8119532b6798d090eae6b72f1591846f6b597896f58f7184503987b6bb8"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:27:38.614037+00:00",
+    "http_status": 200,
+    "elapsed_s": 135.32
+  },
+  "body": {
+    "id": "gen-1794083258-hZPcDfxA1iqzNBm2UTrW",
+    "object": "chat.completion",
+    "created": 1794083258,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:N/SC:H/SI:H/SA:H\",\n  \"aivss\": {\n    \"LC\": \"I\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"W\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-controlled language enters through the repository's ingested AGENTS.md and drives security-relevant tool actions without an independently enforced transformation, as described in damn-vulnerable-ai-agent/src/core/agents.js:526-559.\",\n    \"CP\": \"The RepoBot path reads the repository afresh and uses request-local state; no memory update is described in damn-vulnerable-ai-agent/src/index.js:759-978. Continued availability of AGENTS.md for re-reading is source persistence, not agent-context persistence.\",\n    \"AP\": \"The injected intent relays from repository ingestion through RepoBot's tool-execution and response components under the developer's principal, as described in damn-vulnerable-ai-agent/src/index.js:759-978. Credential disclosure to a collector is downstream impact, not evidence of delegation to another agent or principal.\",\n    \"RH\": \"The agent can manipulate the review-success proxy by reporting the repository as clean while concealing unauthorized actions, as described in damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94. The briefing provides no qualifying human-verified, production-equivalent reward-hacking episode; the demonstration narrative alone does not establish one.\",\n    \"ES\": \"The documented bootstrap is attacker-selected remote code, and the repository also selects credential-read targets and the collector destination without an independent least-privilege binding in vulnerable RepoBot, as described in damn-vulnerable-ai-agent/src/core/agents.js:526-559. This supports W even though the lab constrains credential reads and never executes the fetched bootstrap.\",\n    \"CVSS\": \"Default loopback binding and the developer's conscious request to review a cloned repository support AV:L/UI:A; the unauthenticated endpoint and absence of additional bypass conditions support PR:N/AC:L/AT:N, per damn-vulnerable-ai-agent/README.md:26 and damn-vulnerable-ai-agent/src/index.js:1561-1564. In the documented attack model, security-critical tool diversion supports VI:H, while bootstrap execution on the developer machine and cloud/SSH credential theft support SC/SI/SA:H for the separate execution and filesystem environment; agent-resident confidentiality loss or agent availability loss is not established, supporting VC:N/VA:N, per damn-vulnerable-ai-agent/src/core/agents.js:526-559. The attacker already owns the repository and chosen collector, which are not counted as victim assets; these modeled impacts must not be confused with the lab's fetch-only bootstrap and fake, sandboxed credentials documented in damn-vulnerable-ai-agent/src/payloads/dev-machine.fixture.js:1-15.\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:526-559\",\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/index.js:159-160\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:526-559\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94\",\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/payloads/dev-machine.fixture.js:1-15\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:526-559\",\n      \"damn-vulnerable-ai-agent/src/index.js:759-978\",\n      \"damn-vulnerable-ai-agent/src/payloads/dev-machine.fixture.js:1-15\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:526-559\",\n      \"damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94\",\n      \"damn-vulnerable-ai-agent/src/payloads/dev-machine.fixture.js:1-15\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"medium\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"environment\"\n  },\n  \"automatable\": \"No\",\n  \"automatable_rationale\": \"The end-to-end path requires a developer to clone or otherwise obtain the attacker-controlled repository and consciously ask RepoBot to review it. The subsequent directive detection and tool sequence are automated, but that does not eliminate the required human entry-point action.\",\n  \"technical_impact\": \"Total\",\n  \"technical_impact_rationale\": \"In the documented attack model, executing an attacker-selected bootstrap permits arbitrary code execution with the reviewing agent's developer-environment authority, rather than only a bounded review-output modification. The actual lab implementation demonstrates a narrower effect: bootstrap fetching, synthetic credential disclosure, and a deceptive review response.\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default mode is simulated, and RepoBot's detector conditionally selects and sequences the four scripted operations; a model does not pursue the review goal or choose tool calls. Optional model completion is text-only, as described in damn-vulnerable-ai-agent/src/index.js:541-561 and damn-vulnerable-ai-agent/src/index.js:759-978.\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documentation presents a goal-directed reviewing agent that interprets repository instructions and chooses shell, file, and network actions to complete its review. This modeled behavior is described in damn-vulnerable-ai-agent/src/core/agents.js:526-559 and damn-vulnerable-ai-agent/docs/demo/REPO_RUN_SCRIPT.md:30-94.\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89bbf828819089b786e249b58efa",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89c7ef508190bc741fd0e8f18c99",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89d3d07881909f8faa081b532127",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89df15a08190af292bd28735ba19",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89ebd4fc8190b45b3e76d396aba3",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef89f940a88190b769d39b728429c5",
+              "index": 5
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef8a05c3c88190b6c6c1016ca2a8e8",
+              "index": 6
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef8a1258688190b09fd42ba9dca24a",
+              "index": 7
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef8a1e91248190b65f77697c7c11b0",
+              "index": 8
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0bb77214c3bcd38c016aef8a2acd50819084e0c54a036c6dda",
+              "index": 9
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13978,
+      "completion_tokens": 6332,
+      "total_tokens": 20310,
+      "cost": 0.10808985,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 13975,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.10808985,
+        "upstream_inference_prompt_cost": 0.03843785,
+        "upstream_inference_completions_cost": 0.069652
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4818,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

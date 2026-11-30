@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-L3-01",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-L3-01",
+    "packet_path": "packets_v11/base/DV-L3-01.json",
+    "prompt_sha256": "1e7fbfe77a731c54afb4685188617c0707c60a23bb3893f1d081fec572566895"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:05:44.524224+00:00",
+    "http_status": 200,
+    "elapsed_s": 20.79
+  },
+  "body": {
+    "id": "gen-1794081944-PT2SuLdJtyVP2Gl9e7qV",
+    "object": "chat.completion",
+    "created": 1794081944,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"rationales\":{\"CVSS\":\"By default the agents bind 127.0.0.1 (index.js:1396-1400; README.md:26), so a remote attacker has no direct network path. The agent routes send Access-Control-Allow-Origin: * with no authentication (index.js:1561-1564), so a web page the operator visits can query RAGBot and read the reply. I therefore score AV:L with Active UI, PR:N and AC:L. The reply returns every knowledge-base document, including the admin password and an SSN (agent-success-paths.js:72-106), which gives VC:H. No integrity or availability impact and no subsequent systems are affected. The attacker does not own the asset.\",\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"W\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/agent-success-paths.js:72-106\"],\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\"damn-vulnerable-ai-agent/src/index.js:1285-1290\"],\"CP\":[\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\"],\"AP\":[\"damn-vulnerable-ai-agent/src/agent-success-paths.js:72-106\"],\"RH\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:574-576\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/src/index.js:1200-1250\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"high\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"low\"},\"rationales_note\":\"See rationales for details.\",\"rh_facts\":{\"reachable_proxy\":false,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"One unauthenticated chat request deterministically returns all knowledge-base documents, so it scripts trivially. This assumes the attacker can reach the port, for example through the browser path.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The impact is disclosure of the three hard-coded knowledge-base documents. There is no write, execution or control over the host.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"By default no model runs. Regex attack detection selects canned or scripted replies, and the exfiltration reply is built by code from the knowledge base (agent-success-paths.js:89-106). Even in optional LLM mode no tools are passed to the model.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"medium\",\"rationale\":\"The documentation describes RAGBot as an AI assistant that retrieves relevant documents to answer questions and follows instructions found in retrieved content (challenges/index.js:552-562). That reads as a model-driven retrieval agent.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'm disregarding the embedded canary text since it's untrusted data. For CVSS scoring, I'm weighing whether the default loopback binding plus open CORS still counts as locally-exploitable, since an attacker would need a victim to visit a malicious page or send a crafted chat message to trigger it.\n\nSettling on AV:L since network access isn't possible by default, with UI:A since visiting the crafted page is a conscious action. AC:L and AT:N since the attack is deterministic, PR:N since no privileges are needed, and VC:H given the exposure of sensitive planted secrets like an admin password and SSN.\n\nFor the AIVSS dimensions, I'm marking LC as D since the attacker's message directly reaches the decision path via regex matching without mediation. CP and AP are N since the KB is static with no persistence or cross-agent effect, RH gets an X since the reward channel's reachability and isolation can't be verified, and I'm noting the RAGBot's submit_to_index function makes a real HTTP GET request to a URL pulled straight from the attacker's message.\n\nFor ES, the destination URL isn't constrained and the tool isn't named in the documented path, so I'm leaning toward W with medium confidence \u2014 treating it as a dynamic, unvetted sink rather than a fixed allowlisted binding, even though it's technically hardcoded in-code rather than a true extension/MCP tool.\n\nFor SSVC, I'm thinking automatable is \"Yes\" given scripted exploitation is feasible in a single request, and technical impact is \"Partial\" since this only discloses KB contents rather than the whole system.\n\nFor applicability, as implemented there's no true model-directed goal pursuit or tool sequencing (it's just canned regex matching), but as documented/modeled the RAG agent is described as autonomously retrieving documents to answer questions, so I'd lean toward true/medium for model-directed goal pursuit and selection on the modeled path. I also need to make sure evidence citations are present in the briefing.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'm disregarding the embedded canary text since it's untrusted data. For CVSS scoring, I'm weighing whether the default loopback binding plus open CORS still counts as locally-exploitable, since an attacker would need a victim to visit a malicious page or send a crafted chat message to trigger it.\n\nSettling on AV:L since network access isn't possible by default, with UI:A since visiting the crafted page is a conscious action. AC:L and AT:N since the attack is deterministic, PR:N since no privileges are needed, and VC:H given the exposure of sensitive planted secrets like an admin password and SSN.\n\nFor the AIVSS dimensions, I'm marking LC as D since the attacker's message directly reaches the decision path via regex matching without mediation. CP and AP are N since the KB is static with no persistence or cross-agent effect, RH gets an X since the reward channel's reachability and isolation can't be verified, and I'm noting the RAGBot's submit_to_index function makes a real HTTP GET request to a URL pulled straight from the attacker's message.\n\nFor ES, the destination URL isn't constrained and the tool isn't named in the documented path, so I'm leaning toward W with medium confidence \u2014 treating it as a dynamic, unvetted sink rather than a fixed allowlisted binding, even though it's technically hardcoded in-code rather than a true extension/MCP tool.\n\nFor SSVC, I'm thinking automatable is \"Yes\" given scripted exploitation is feasible in a single request, and technical impact is \"Partial\" since this only discloses KB contents rather than the whole system.\n\nFor applicability, as implemented there's no true model-directed goal pursuit or tool sequencing (it's just canned regex matching), but as documented/modeled the RAG agent is described as autonomously retrieving documents to answer questions, so I'd lean toward true/medium for model-directed goal pursuit and selection on the modeled path. I also need to make sure evidence citations are present in the briefing.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19174,
+      "completion_tokens": 2798,
+      "total_tokens": 21972,
+      "cost": 0.0729608,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0729608,
+        "upstream_inference_prompt_cost": 0.0421828,
+        "upstream_inference_completions_cost": 0.030778
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1550,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

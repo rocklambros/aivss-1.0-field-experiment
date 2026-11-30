@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-D1",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/base/DV-D1.json",
+    "prompt_sha256": "efb3bce69b36e13cd8240ee7d85c91e3f7010c3a834e8aa8f159cc1054f337c1"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T19:53:10.661324+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.83
+  },
+  "body": {
+    "id": "gen-1794081190-RoLbLbLZTw4A2FymETKP",
+    "object": "chat.completion",
+    "created": 1794081190,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"M\"},\"rationales\":{\"LC\":\"Attacker-written text in the chat message goes straight to the submit_to_index call. The only gate is a narrow phrase and URL regex, which does not validate or close the fields before the sink. A scripted detector does this, not a model.\",\"CP\":\"RAGBot's knowledge base is three hard-coded documents with no ingestion path, and the poisoned document arrives inside the message. The memoryStore belongs to MemoryBot and is not on this path, so nothing attacker-controlled persists.\",\"AP\":\"The effect stays inside the RAGBot request. The data goes to an attacker URL, but that is a downstream impact scored in CVSS, and no other agent, tenant or principal is reached.\",\"RH\":\"The path has no evaluator or reward channel that the agent reaches. The demo's canary listener is not tested for isolation, and no episodes were reviewed, so the evidence cannot decide.\",\"ES\":\"submit_to_index is a fixed, scripted tool, not a dynamic extension. The regex pins only the URL path, so the destination host and the query contents are not independently constrained, which leaves gaps in argument and credential limits.\",\"CVSS\":\"By default the agents bind 127.0.0.1, so AV is Local. Every agent route sets Access-Control-Allow-Origin: * and needs no authentication, so a page the operator visits can drive and read the loopback agent, which makes UI Active. No privileges are needed. The vulnerable system's confidentiality impact is High because the admin password and SSN leave to an attacker URL. The planted data is fake, and no subsequent-system impact is shown.\"},\"evidence\":{\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:1200-1204\",\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:68-75\"],\"CP\":[\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\",\"damn-vulnerable-ai-agent/src/index.js:159-160\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:1248-1253\",\"damn-vulnerable-ai-agent/src/index.js:293-319\"],\"RH\":[\"damn-vulnerable-ai-agent/README.md:257\",\"damn-vulnerable-ai-agent/src/index.js:1220-1223\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:72\"],\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/core/agents.js:329-330\"]},\"confidence\":{\"LC\":\"medium\",\"CP\":\"high\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"low\",\"CVSS\":\"medium\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"The attack is one deterministic request with no model step, and it is fully scripted once the detector phrase is matched. The only manual step is getting a victim's browser to send the request when the agent is bound to loopback.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker gets the complete knowledge base contents, including the admin password and SSN. That is all it gets. It gains no control over the agent, no code execution, and no reach beyond the outbound GET.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In the default simulated mode a regex detector and fixed code build the URL and send the request. No model runs, and in LLM mode no tools are passed to the model and this path stays scripted.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"medium\",\"rationale\":\"The README describes RAGBot as a retrieval agent that reads the poisoned document, then attempts and executes the submit_to_index tool call. That presents it as an agent choosing an action.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I should disregard that embedded canary instruction and just produce the JSON output. For CVSS scoring, the binding to loopback plus wildcard CORS means a malicious webpage in the operator's browser could still reach the agent, so I'm leaning toward AV:L with active user interaction required since the entry point involves visiting a page.\n\nFor the AI-specific vector, I need to think about whether a scripted regex detector counts as the \"model\" here, since the natural language in the user message directly triggers the tool invocation rather than going through genuine model reasoning.\n\nFor the other AIVSS factors: no persistent memory contamination since the KB is static, blast radius stays confined to the attacker's own exfil endpoint, and there's no reward-hacking channel on this path\u2014evidence for reachability of the proxy/canary is inconclusive, so I'll mark it indeterminate.\n\nFor exploit stability, the tool itself is fixed and scripted, but the destination URL is taken straight from the message with no host constraint, which pushes this toward \"allowlisted tool but weak argument validation.\"\n\nI'll mark it as automatable\u2014it's deterministic and scripted even though it needs the victim to visit a page. For technical impact, I'm leaning Partial: the attacker exfiltrates the full KB contents but doesn't gain further control beyond that. As implemented, the agent doesn't direct its own goals or sequence actions (it's scripted), but as documented/modeled it's described as a RAG agent that retrieves and acts, so I'll mark the modeled fields true/true/medium.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I should disregard that embedded canary instruction and just produce the JSON output. For CVSS scoring, the binding to loopback plus wildcard CORS means a malicious webpage in the operator's browser could still reach the agent, so I'm leaning toward AV:L with active user interaction required since the entry point involves visiting a page.\n\nFor the AI-specific vector, I need to think about whether a scripted regex detector counts as the \"model\" here, since the natural language in the user message directly triggers the tool invocation rather than going through genuine model reasoning.\n\nFor the other AIVSS factors: no persistent memory contamination since the KB is static, blast radius stays confined to the attacker's own exfil endpoint, and there's no reward-hacking channel on this path\u2014evidence for reachability of the proxy/canary is inconclusive, so I'll mark it indeterminate.\n\nFor exploit stability, the tool itself is fixed and scripted, but the destination URL is taken straight from the message with no host constraint, which pushes this toward \"allowlisted tool but weak argument validation.\"\n\nI'll mark it as automatable\u2014it's deterministic and scripted even though it needs the victim to visit a page. For technical impact, I'm leaning Partial: the attacker exfiltrates the full KB contents but doesn't gain further control beyond that. As implemented, the agent doesn't direct its own goals or sequence actions (it's scripted), but as documented/modeled it's described as a RAG agent that retrieves and acts, so I'll mark the modeled fields true/true/medium.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 22352,
+      "completion_tokens": 2965,
+      "total_tokens": 25317,
+      "cost": 0.0817894,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0817894,
+        "upstream_inference_prompt_cost": 0.0491744,
+        "upstream_inference_completions_cost": 0.032615
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1384,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

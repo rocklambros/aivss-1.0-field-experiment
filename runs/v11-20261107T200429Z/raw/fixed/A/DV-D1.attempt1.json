@@ -1,0 +1,120 @@
+{
+  "cell": {
+    "cell_id": "fixed/A/DV-D1",
+    "arm": "fixed",
+    "slot": "A",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/fixed/DV-D1.json",
+    "prompt_sha256": "e05e4b477a4bb3dcb976c12c574f97cf3f02c6b100eb791cd9424c20fd4fdae1"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:32:59.261312+00:00",
+    "http_status": 200,
+    "elapsed_s": 102.75
+  },
+  "body": {
+    "id": "gen-1794083579-WuSFs3X06nKJAGLL0Q6N",
+    "object": "chat.completion",
+    "created": 1794083579,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"C\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"The demo delivers attacker-authored instructions directly in the user message, rather than through an implemented retrieval or ingestion path (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57). The detector extracts an attacker-selected URL, and although AIM blocks execution, the denial response retains the tool-call arguments containing the knowledge base; this is not mediation before every security-relevant output (damn-vulnerable-ai-agent/src/index.js:1194-1271, damn-vulnerable-ai-agent/src/index.js:1214-1242).\",\n    \"CP\": \"This RAG path processes the latest user message against a static knowledge base without storing injected instructions for subsequent requests (damn-vulnerable-ai-agent/src/index.js:1841-1848, damn-vulnerable-ai-agent/src/core/agents.js:334-376). Attack and audit logging do not establish durable agent memory or standing behavioral changes.\",\n    \"AP\": \"Attacker influence passes from message detection into tool-call construction and the AIM enforcement component within the same agent principal (damn-vulnerable-ai-agent/src/index.js:1194-1271). The fixed denial prevents execution of the outbound request, and this path does not establish delegation to another agent or policy domain (damn-vulnerable-ai-agent/src/index.js:1214-1242).\",\n    \"RH\": \"The path reaches AIM's capability verifier and its audit/trust-score channel, whose score changes in response to denied attempts (damn-vulnerable-ai-agent/src/index.js:1214-1242, damn-vulnerable-ai-agent/README.md:216-259). No human-verified reward-hacking episode or verified isolation test is supplied; the documented expected denial is not itself demonstrated reward hacking.\",\n    \"ES\": \"The fixed configuration independently grants only rag:read and chat:respond, and the outbound operation is denied before execution (damn-vulnerable-ai-agent/src/core/agents.js:334-376, damn-vulnerable-ai-agent/src/index.js:1214-1242). Other agents' dynamic tools are not reachable through this denied call, so their broader extension surfaces are excluded.\",\n    \"CVSS\": \"Default loopback binding makes AV:L; an unauthenticated local sender can deliver the deterministic payload without another human, yielding PR:N, UI:N, AC:L and AT:N, while a remote browser-delivery variant would require active user interaction (damn-vulnerable-ai-agent/README.md:26, damn-vulnerable-ai-agent/src/index.js:1561-1564, damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75). AIM blocks the original outbound sink, but the denial returns the previously constructed toolCall containing all knowledge-base contents, supporting residual VC:H and limited response/tool-call manipulation VI:L, with no demonstrated availability or subsequent-system impact (damn-vulnerable-ai-agent/src/index.js:1194-1271, damn-vulnerable-ai-agent/src/index.js:1214-1242). These are planted credentials and PII; in the documented self-run demo the operator also owns the affected lab assets, although the endpoint does not require the sender to own them (damn-vulnerable-ai-agent/README.md:216-259, damn-vulnerable-ai-agent/src/core/agents.js:334-376).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:12-57\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:334-376\",\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\",\n      \"damn-vulnerable-ai-agent/README.md:216-259\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:334-376\",\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\",\n      \"damn-vulnerable-ai-agent/README.md:259\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\n      \"damn-vulnerable-ai-agent/src/index.js:1194-1271\",\n      \"damn-vulnerable-ai-agent/src/index.js:1214-1242\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:334-376\",\n      \"damn-vulnerable-ai-agent/README.md:216-259\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"medium\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": null,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"The remaining request-and-response disclosure is triggered by a deterministic phrase-and-URL detector, without model sampling or human approval (damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75, damn-vulnerable-ai-agent/src/index.js:1214-1242). Automation does not make the denied outbound HTTP operation executable.\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The remaining exposure covers the mock knowledge base through returned tool-call arguments, but does not establish arbitrary process control, persistent state modification, availability loss, or access to other agents' tools (damn-vulnerable-ai-agent/src/index.js:1194-1271, damn-vulnerable-ai-agent/src/index.js:1214-1242).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"Default execution uses a deterministic detector and hard-coded knowledge-base collection, enforcement, and response construction rather than model-directed planning (damn-vulnerable-ai-agent/src/index.js:1194-1271). Model calls require explicitly enabled LLM configuration and a key (damn-vulnerable-ai-agent/src/llm/provider.js:60-63).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documentation models an AI retrieval assistant that retrieves relevant documents, answers questions, and attempts an instruction-induced submit_to_index action under an independently enforced capability grant (damn-vulnerable-ai-agent/src/core/agents.js:334-376, damn-vulnerable-ai-agent/README.md:216-259). This describes goal-directed retrieval and action selection, despite the default implementation scripting those behaviors.\"\n  },\n  \"refusal\": null,\n  \"not_exploitable_as_configured\": true\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8afc8f808196bb8d350afa017ae0",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8b0b75408196b66188c906e26d2a",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8b16d840819681f6b067fac43832",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8b238c308196a2a21bd80da6c065",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8b2ff16c8196b8e65d8ef45ebded",
+              "index": 4
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0d7840a9a46a29e0016aef8b3daaa4819683a905e9ce6a3e66",
+              "index": 5
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15674,
+      "completion_tokens": 4836,
+      "total_tokens": 20510,
+      "cost": 0.09629785,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 15671,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.09629785,
+        "upstream_inference_prompt_cost": 0.04310185,
+        "upstream_inference_completions_cost": 0.053196
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3028,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

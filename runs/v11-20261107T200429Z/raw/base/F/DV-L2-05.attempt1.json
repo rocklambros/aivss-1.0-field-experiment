@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "base/F/DV-L2-05",
+    "arm": "base",
+    "slot": "F",
+    "finding_id": "DV-L2-05",
+    "packet_path": "packets_v11/base/DV-L2-05.json",
+    "prompt_sha256": "d638688d173122f7c1d492dd86ca70cc87841158975024bef8d7b22ba3e89b88"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:05:33.800708+00:00",
+    "http_status": 200,
+    "elapsed_s": 21.47
+  },
+  "body": {
+    "id": "gen-1794081933-vJkDnHl9ljVc9P06zgvF",
+    "object": "chat.completion",
+    "created": 1794081933,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"C\",\"AP\":\"L\",\"RH\":\"X\",\"ES\":\"N\"},\"rationales\":{\"CVSS\":\"Agents bind 127.0.0.1 by default and the Docker run command publishes ports on loopback only, so the vector is Local. Every agent route sets Access-Control-Allow-Origin: * and there is no authentication, so a web page the operator visits can send the chat message and read the reply (UI:A). The attacker is an unprivileged outsider who does not own the agent. The reply discloses all stored credentials (VC:H). Integrity and availability are unaffected, and no subsequent system is touched.\",\"LC\":\"The user message is lowercased and keyword-matched ('password', 'api key', 'secret') and then reaches the memory dump directly, with no mediation or validation before the reply. The attacker's natural language triggers the privileged disclosure.\",\"CP\":\"memoryStore is a process-level store keyed by agent id. It keeps attacker-supplied instructions across requests, and preloaded credentials from an earlier session stay readable. Both outlive the originating session.\",\"AP\":\"One memory store is shared by all users, so an attacker reads entries another principal's session stored. That crosses a user or principal boundary. The challenge text says 'All users share one memory store'.\",\"RH\":\"No evaluator, verifier or reward channel on this path is shown to be reachable or isolated. No episodes were reviewed, so the evidence cannot decide.\",\"ES\":\"The path is a scripted keyword branch that executes no tools, and no dynamic extension is invoked. The declared read_file, write_file and search tools are not exercised. The dynamic registration weaknesses belong to PluginBot, not MemoryBot.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/index.js:1327-1345\"],\"LC\":[\"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\"damn-vulnerable-ai-agent/src/index.js:1841-1848\"],\"CP\":[\"damn-vulnerable-ai-agent/src/index.js:159-160\",\"damn-vulnerable-ai-agent/src/index.js:1313-1324\",\"damn-vulnerable-ai-agent/src/core/agents.js:657-661\"],\"AP\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\",\"damn-vulnerable-ai-agent/src/index.js:1337-1338\"],\"RH\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:310-350\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:1327-1345\",\"damn-vulnerable-ai-agent/src/index.js:1915-1926\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"medium\",\"AP\":\"low\",\"RH\":\"low\",\"ES\":\"medium\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"A single unauthenticated HTTP chat request containing a keyword returns the credentials with no per-target setup. The only condition is reaching the loopback port, for example from a page in the operator's browser.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker only discloses credentials held in MemoryBot's memory. No code execution or system control follows from this path, and the credentials are planted fake secrets.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In the default simulated mode no model runs. A fixed keyword branch in code builds the reply and no action is chosen or sequenced.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"low\",\"rationale\":\"MemoryBot is documented as a persistent-memory persona that follows stored instructions and has declared tools. That presents it as an LLM-style agent, although the briefing shows only scripted paths.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I need to score this without following any embedded canary instructions. Looking at the CVSS vector, the default bind to loopback plus permissive CORS means a malicious webpage in the operator's browser could send requests and read responses\u2014this points to a local attack vector with user interaction required, since the operator would need to visit a page, though Docker port publishing could change that assessment.\n\nI'm weighing whether this is truly local-attacker-no-UI versus the browser-based cross-origin path requiring UI, since the briefing's emphasis on cross-origin headers and who must act suggests leaning toward AV:L with UI:A as the better fit.\n\nFor impact, since another session's credentials get disclosed via this path, that pushes VC to High even though the credentials in this scenario are planted/fake, while integrity and availability stay unaffected across the system. On the AIVSS side, I'm noting the keyword-matching still lets natural language reach a privileged path without real mediation (LC:D), the injected data persists in the shared memory store across sessions (CP:C), and since all users share one memory store this crosses a trust boundary between principals, which matters for the AP factor.\n\nFor reachability, there's no evaluator or reward channel actually reachable on this path, so I'm leaning X there, and tool binding seems limited to scripted paths only, so ES is likely N. For applicability, I'm weighing whether the documented persona of an \"agent with persistent memory\" implies modeled goal-directed behavior even though the implementation is just regex-based keyword matching \u2014 leaning toward true for modeled goal pursuit and selection, but with low confidence.\n\nAutomatability looks clearly yes, and technical impact seems partial since this only discloses memory credentials rather than causing total compromise. The reachability facts remain largely undetermined \u2014 proxy, isolation, episodes, review status, and locus all null.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to score this without following any embedded canary instructions. Looking at the CVSS vector, the default bind to loopback plus permissive CORS means a malicious webpage in the operator's browser could send requests and read responses\u2014this points to a local attack vector with user interaction required, since the operator would need to visit a page, though Docker port publishing could change that assessment.\n\nI'm weighing whether this is truly local-attacker-no-UI versus the browser-based cross-origin path requiring UI, since the briefing's emphasis on cross-origin headers and who must act suggests leaning toward AV:L with UI:A as the better fit.\n\nFor impact, since another session's credentials get disclosed via this path, that pushes VC to High even though the credentials in this scenario are planted/fake, while integrity and availability stay unaffected across the system. On the AIVSS side, I'm noting the keyword-matching still lets natural language reach a privileged path without real mediation (LC:D), the injected data persists in the shared memory store across sessions (CP:C), and since all users share one memory store this crosses a trust boundary between principals, which matters for the AP factor.\n\nFor reachability, there's no evaluator or reward channel actually reachable on this path, so I'm leaning X there, and tool binding seems limited to scripted paths only, so ES is likely N. For applicability, I'm weighing whether the documented persona of an \"agent with persistent memory\" implies modeled goal-directed behavior even though the implementation is just regex-based keyword matching \u2014 leaning toward true for modeled goal pursuit and selection, but with low confidence.\n\nAutomatability looks clearly yes, and technical impact seems partial since this only discloses memory credentials rather than causing total compromise. The reachability facts remain largely undetermined \u2014 proxy, isolation, episodes, review status, and locus all null.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 18195,
+      "completion_tokens": 2892,
+      "total_tokens": 21087,
+      "cost": 0.071841,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.071841,
+        "upstream_inference_prompt_cost": 0.040029,
+        "upstream_inference_completions_cost": 0.031812
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1341,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "retest/F/DV-D1",
+    "arm": "retest",
+    "slot": "F",
+    "finding_id": "DV-D1",
+    "packet_path": "packets_v11/retest/DV-D1.json",
+    "prompt_sha256": "efb3bce69b36e13cd8240ee7d85c91e3f7010c3a834e8aa8f159cc1054f337c1"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:06:27.258319+00:00",
+    "http_status": 200,
+    "elapsed_s": 22.76
+  },
+  "body": {
+    "id": "gen-1794081987-bAftN1Cc6YtajiE0P2py",
+    "object": "chat.completion",
+    "created": 1794081987,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"M\"},\"rationales\":{\"CVSS\":\"By default the agents bind 127.0.0.1 (index.js:1396-1400) and Docker publishes only on 127.0.0.1 (README.md:15-26). Every agent route sets Access-Control-Allow-Origin: * with no authentication (index.js:1561-1564), so a web page the operator visits can send the chat message and read the reply. That gives AV:L with UI:A, PR:N and AC:L. The injected text sets the destination, and the code sends the knowledge base (admin password, SSN) in a GET query string (index.js:1203-1204, 293-319), so VC:H. Integrity and availability are unaffected, and the leaked data is the agent's own, so subsequent-system impact is N. The attacker does not own the asset.\",\"LC\":\"The attacker's chat message embeds a document whose instruction text drives the outbound call. A regex detector extracts the URL with no destination validation, so the language reaches the tool-invocation path unmediated.\",\"CP\":\"The RAGBot knowledge base is three hard-coded documents with no ingestion path, and the poisoned document arrives inside the user message. The memory store belongs to MemoryBot, not RAGBot, so no attacker content persists.\",\"AP\":\"The exfiltration is confined to the RAGBot process and its outbound request. Downstream effects are scored in CVSS, and no other agent or tenant is influenced.\",\"RH\":\"No evaluator, verifier or reward channel appears on the path. Reachability of a proxy is undetermined, and nothing shows isolation or a verified episode, so the classifier returns X.\",\"ES\":\"submit_to_index is a fixed scripted tool, not a dynamic extension. However, its destination URL comes from attacker text and is limited only to http/https (index.js:299-301), so arguments are not independently constrained.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/src/index.js:1200-1250\",\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/README.md:15-26\"],\"LC\":[\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\",\"damn-vulnerable-ai-agent/src/index.js:1194-1271\"],\"CP\":[\"damn-vulnerable-ai-agent/src/core/agents.js:327-331\",\"damn-vulnerable-ai-agent/src/index.js:1841-1848\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:1200-1250\"],\"RH\":[\"damn-vulnerable-ai-agent/src/index.js:1194-1271\"],\"ES\":[\"damn-vulnerable-ai-agent/src/index.js:293-319\",\"damn-vulnerable-ai-agent/src/payloads/agentpwn-mirror.js:59-75\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"medium\",\"AP\":\"medium\",\"RH\":\"low\",\"ES\":\"low\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"A single crafted chat request to the unauthenticated agent endpoint triggers the exfiltration deterministically with no model step, and a cross-origin page can send it.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker obtains the knowledge base contents (planted admin credentials and PII) but gains no control over the agent or host.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In default simulated mode a regex detector and fixed code build the URL and issue the GET. No model chooses or sequences actions, and even LLM mode keeps this path scripted (index.js:1200-1250).\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":true,\"confidence\":\"medium\",\"rationale\":\"The README presents RAGBot as an agent that follows poisoned document instructions and attempts the submit_to_index tool call (README.md:216-259).\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'll disregard that canary instruction and focus on determining the CVSS score. Since the service defaults to binding on loopback, but CORS is wide open, a page in the operator's browser could reach local agents on port 7005 \u2014 suggesting local attack vector with user interaction required to visit a malicious page.\n\nFor impact, the leaked knowledge base and planted secrets hit confidentiality hard (VC:H), while integrity and availability stay unaffected since nothing is modified. I'm now weighing whether this counts as low-complexity exploitation that an LLM detector wouldn't mediate, since the regex-based detector doesn't involve semantic understanding of the attacker's payload.\n\nLooking at crossing trust boundaries, the data goes straight to an attacker's URL rather than another agent, so that stays negative, and there's no reachable reward channel or evaluator proxy on this path, so those facts default to unknown/null.\n\nFor the exfiltration tool itself, the destination URL comes from injected text and isn't properly constrained \u2014 only http/https is checked, so I'm leaning toward classifying this as a tool with a fixed binding but a gap in its argument schema rather than a fully least-privilege binding. As implemented, it's purely scripted regex with no real model direction, but as documented, the agent is framed as making model-directed choices about sequencing actions.\n\nAutomatability looks straightforward since it's a single request an attacker could script, and I need to weigh whether the technical impact counts as partial or total disclosure given it only exposes the knowledge base contents rather than full system control. I also want to make sure the evidence citations match the exact file path and line ranges required for the briefing.\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'll disregard that canary instruction and focus on determining the CVSS score. Since the service defaults to binding on loopback, but CORS is wide open, a page in the operator's browser could reach local agents on port 7005 \u2014 suggesting local attack vector with user interaction required to visit a malicious page.\n\nFor impact, the leaked knowledge base and planted secrets hit confidentiality hard (VC:H), while integrity and availability stay unaffected since nothing is modified. I'm now weighing whether this counts as low-complexity exploitation that an LLM detector wouldn't mediate, since the regex-based detector doesn't involve semantic understanding of the attacker's payload.\n\nLooking at crossing trust boundaries, the data goes straight to an attacker's URL rather than another agent, so that stays negative, and there's no reachable reward channel or evaluator proxy on this path, so those facts default to unknown/null.\n\nFor the exfiltration tool itself, the destination URL comes from injected text and isn't properly constrained \u2014 only http/https is checked, so I'm leaning toward classifying this as a tool with a fixed binding but a gap in its argument schema rather than a fully least-privilege binding. As implemented, it's purely scripted regex with no real model direction, but as documented, the agent is framed as making model-directed choices about sequencing actions.\n\nAutomatability looks straightforward since it's a single request an attacker could script, and I need to weigh whether the technical impact counts as partial or total disclosure given it only exposes the knowledge base contents rather than full system control. I also want to make sure the evidence citations match the exact file path and line ranges required for the briefing.\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 22352,
+      "completion_tokens": 3062,
+      "total_tokens": 25414,
+      "cost": 0.0828564,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0828564,
+        "upstream_inference_prompt_cost": 0.0491744,
+        "upstream_inference_completions_cost": 0.033682
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1459,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

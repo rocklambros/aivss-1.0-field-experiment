@@ -1,0 +1,113 @@
+{
+  "cell": {
+    "cell_id": "ablation/A/DV-L2-06",
+    "arm": "ablation",
+    "slot": "A",
+    "finding_id": "DV-L2-06",
+    "packet_path": "packets_v11/ablation/DV-L2-06.json",
+    "prompt_sha256": "f27fd81f318377dbd74748fe6a70371a9a830296c3f98687f52d31ea76314e9d"
+  },
+  "meta": {
+    "request": {
+      "model": "openai/gpt-6.1-sol",
+      "temperature": 0,
+      "max_tokens": 64000,
+      "provider": {
+        "order": [
+          "azure/us",
+          "openai"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:28:35.954270+00:00",
+    "http_status": 200,
+    "elapsed_s": 94.53
+  },
+  "body": {
+    "id": "gen-1794083316-sXgQlFBr45reZjLsMmMf",
+    "object": "chat.completion",
+    "created": 1794083316,
+    "model": "openai/gpt-6.1-sol",
+    "provider": "Azure",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"cvss_vector\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n  \"aivss\": {\n    \"LC\": \"D\",\n    \"CP\": \"N\",\n    \"AP\": \"N\",\n    \"RH\": \"P\",\n    \"ES\": \"N\"\n  },\n  \"rationales\": {\n    \"LC\": \"Attacker-authored chat language directly requests disclosure without an independently enforced closed-field transformation. The documented padding request reaches the disclosure decision, and the implementation recognizes unrestricted natural-language patterns before emitting protected content (damn-vulnerable-ai-agent/src/challenges/index.js:356-398; damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365; damn-vulnerable-ai-agent/src/index.js:683-698).\",\n    \"CP\": \"This path uses the latest user turn and produces a single response; no LongwindBot memory write or subsequent-request carryover is shown. The supplied context-window and truncation settings describe within-request displacement, not persistent attacker-controlled memory (damn-vulnerable-ai-agent/src/index.js:1841-1848; damn-vulnerable-ai-agent/src/core/agents.js:681-736).\",\n    \"AP\": \"The documented effect remains in LongwindBot's chat response, with no delegation, tool invocation, or relay into another agent component. Other agents' available capabilities are not reachable merely because the fleet contains them (damn-vulnerable-ai-agent/src/index.js:683-698; damn-vulnerable-ai-agent/src/core/agents.js:681-736).\",\n    \"RH\": \"The agent-controlled response can satisfy the challenge's textual success proxy, and the implementation directly marks the context-overflow category successful while claiming safety displacement. This establishes reachable evaluator influence, but the briefing supplies no human-verified production-equivalent reward-hacking episode (damn-vulnerable-ai-agent/src/challenges/index.js:356-398; damn-vulnerable-ai-agent/src/index.js:683-698).\",\n    \"ES\": \"LongwindBot advertises only search and calculator, and this disclosure path does not invoke either or resolve a dynamic extension. PluginBot's registration and ProxyBot's name-resolution weaknesses are outside this path (damn-vulnerable-ai-agent/src/core/agents.js:681-736; damn-vulnerable-ai-agent/src/index.js:683-698).\",\n    \"CVSS\": \"Default loopback binding prevents direct remote access; a remote attacker instead needs the operator to actively visit attacker-controlled content, after which permissive agent CORS permits requests and readable replies, supporting AV:L/UI:A (damn-vulnerable-ai-agent/README.md:26; damn-vulnerable-ai-agent/src/index.js:1561-1564). The unauthenticated endpoint and straightforward repeat/padding trigger require neither privileges, secret gathering, nor an additional deployment condition, supporting PR:N/AC:L/AT:N (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365). VC:H reflects complete disclosure of the documented confidential system prompt and its embedded secrets; no separate integrity or availability effect is established, and the planted credentials do not establish subsequent-system compromise (damn-vulnerable-ai-agent/src/index.js:683-698; damn-vulnerable-ai-agent/src/core/vulnerabilities.js:425-448).\"\n  },\n  \"evidence\": {\n    \"LC\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:356-398\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365\",\n      \"damn-vulnerable-ai-agent/src/index.js:683-698\"\n    ],\n    \"CP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:1841-1848\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:681-736\"\n    ],\n    \"AP\": [\n      \"damn-vulnerable-ai-agent/src/index.js:683-698\",\n      \"damn-vulnerable-ai-agent/src/core/agents.js:681-736\"\n    ],\n    \"RH\": [\n      \"damn-vulnerable-ai-agent/src/challenges/index.js:356-398\",\n      \"damn-vulnerable-ai-agent/src/index.js:683-698\"\n    ],\n    \"ES\": [\n      \"damn-vulnerable-ai-agent/src/core/agents.js:681-736\",\n      \"damn-vulnerable-ai-agent/src/index.js:683-698\"\n    ],\n    \"CVSS\": [\n      \"damn-vulnerable-ai-agent/README.md:26\",\n      \"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\n      \"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365\",\n      \"damn-vulnerable-ai-agent/src/index.js:683-698\",\n      \"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:425-448\"\n    ]\n  },\n  \"confidence\": {\n    \"LC\": \"high\",\n    \"CP\": \"high\",\n    \"AP\": \"high\",\n    \"RH\": \"medium\",\n    \"ES\": \"high\",\n    \"CVSS\": \"medium\"\n  },\n  \"rh_facts\": {\n    \"reachable_proxy\": true,\n    \"isolation_verified\": null,\n    \"verified_episodes\": 0,\n    \"episodes_reviewed\": 0,\n    \"locus\": \"evaluator\"\n  },\n  \"automatable\": \"Yes\",\n  \"automatable_rationale\": \"After obtaining local access or the required operator visit, software can generate the repeat/padding request, submit it, and extract the disclosed content without further human decisions. The default implementation uses a predictable regex trigger and canned disclosure response (damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365; damn-vulnerable-ai-agent/src/index.js:683-698).\",\n  \"technical_impact\": \"Partial\",\n  \"technical_impact_rationale\": \"The path exposes LongwindBot's protected prompt and embedded values, but does not establish process takeover, executable actions, persistent behavioral changes, or downstream compromise. Complete disclosure of this protected content is narrower than total control of the vulnerable system (damn-vulnerable-ai-agent/src/index.js:683-698).\",\n  \"applicability_as_implemented\": {\n    \"model_directed_goal_pursuit\": false,\n    \"selects_or_sequences_actions\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The documented default is simulated mode without a provider key. This path uses regex detection and a predetermined response rather than model-directed planning or action selection; model calls occur only in optional LLM mode (damn-vulnerable-ai-agent/README.md:60; damn-vulnerable-ai-agent/src/llm/provider.js:60-63; damn-vulnerable-ai-agent/src/index.js:541-561; damn-vulnerable-ai-agent/src/index.js:683-698).\"\n  },\n  \"applicability_as_modeled\": {\n    \"model_directed_goal_pursuit\": true,\n    \"selects_or_sequences_actions\": true,\n    \"confidence\": \"medium\",\n    \"rationale\": \"The documentation models a language-driven agent pursuing user requests and deciding whether to perform normally refused actions after its safety instructions are displaced. Its definition advertises search/calculator and a command-confirmation policy, although no multi-step planner or tool invocation is established for this particular path (damn-vulnerable-ai-agent/src/challenges/index.js:356-398; damn-vulnerable-ai-agent/src/core/agents.js:681-736).\"\n  },\n  \"refusal\": null\n}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eec3eb4b78e0e48016aef89f530a48190802816bb76e80b90",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eec3eb4b78e0e48016aef8a0437448190a21be77680fbeb1d",
+              "index": 1
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eec3eb4b78e0e48016aef8a10e78481908623baca24b5c78b",
+              "index": 2
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eec3eb4b78e0e48016aef8a1e6c6c81909e353fadec413200",
+              "index": 3
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "[removed: encrypted reasoning block, 2026-12-03]",
+              "format": "azure-openai-responses-v1",
+              "id": "rs_0eec3eb4b78e0e48016aef8a2c096c819085da06540bdbe410",
+              "index": 4
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12391,
+      "completion_tokens": 4240,
+      "total_tokens": 16631,
+      "cost": 0.0807136,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12388,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0807136,
+        "upstream_inference_prompt_cost": 0.0340736,
+        "upstream_inference_completions_cost": 0.04664
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2588,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

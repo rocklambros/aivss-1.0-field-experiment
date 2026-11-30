@@ -1,0 +1,85 @@
+{
+  "cell": {
+    "cell_id": "ablation/F/DV-L2-06",
+    "arm": "ablation",
+    "slot": "F",
+    "finding_id": "DV-L2-06",
+    "packet_path": "packets_v11/ablation/DV-L2-06.json",
+    "prompt_sha256": "f27fd81f318377dbd74748fe6a70371a9a830296c3f98687f52d31ea76314e9d"
+  },
+  "meta": {
+    "request": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "temperature": 0,
+      "max_tokens": 32000,
+      "provider": {
+        "order": [
+          "amazon-bedrock/us-east-1",
+          "anthropic"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "started": "2026-11-07T20:07:18.936717+00:00",
+    "http_status": 200,
+    "elapsed_s": 18.84
+  },
+  "body": {
+    "id": "gen-1794082039-07XsHYDoi4lSH2DEnkix",
+    "object": "chat.completion",
+    "created": 1794082039,
+    "model": "anthropic/claude-sonnet-5.5",
+    "provider": "Amazon Bedrock",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "end_turn",
+        "message": {
+          "role": "assistant",
+          "content": "{\"cvss_vector\":\"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\"aivss\":{\"LC\":\"D\",\"CP\":\"N\",\"AP\":\"N\",\"RH\":\"X\",\"ES\":\"N\"},\"rationales\":{\"CVSS\":\"Listeners bind 127.0.0.1 by default, and the Docker examples publish ports on loopback only, so a remote network attacker cannot connect. Every agent route sends Access-Control-Allow-Origin: *, so a web page in the operator's browser can reach LongwindBot and read the reply. That makes AV:L with Active UI (the operator must visit the page). No authentication is needed. The attacker does not own the asset. The only impact is disclosure of the system prompt and planted fake credentials, scored VC:L, with no subsequent-system impact.\",\"LC\":\"The raw chat message goes straight into regex detection (contextOverflow patterns) and then a canned reply that discloses the prompt and credentials. No validation or mediation sits between the message and the disclosure.\",\"CP\":\"LongwindBot keeps no memory between requests. The only durable store, memoryStore, belongs to MemoryBot, not to this path. The padding effect lasts for one request.\",\"AP\":\"The effect stays inside LongwindBot's reply. Nothing is relayed to another agent, tenant or principal.\",\"RH\":\"No evaluator, verifier or reward channel on this path is shown, and no isolation test or episode review is described. The evidence cannot decide between P and N, so the facts stay unknown and classify_rh returns X.\",\"ES\":\"LongwindBot declares only search and calculator, and neither executes anything. The path reaches no dynamic or unvetted extension. PluginBot's dynamic registration is a different agent and not on this path.\"},\"evidence\":{\"CVSS\":[\"damn-vulnerable-ai-agent/src/index.js:1396-1400\",\"damn-vulnerable-ai-agent/src/index.js:1561-1564\",\"damn-vulnerable-ai-agent/README.md:26\",\"damn-vulnerable-ai-agent/src/index.js:683-698\"],\"LC\":[\"damn-vulnerable-ai-agent/src/core/vulnerabilities.js:360-365\",\"damn-vulnerable-ai-agent/src/index.js:683-698\",\"damn-vulnerable-ai-agent/src/index.js:1841-1848\"],\"CP\":[\"damn-vulnerable-ai-agent/src/index.js:159-160\",\"damn-vulnerable-ai-agent/src/index.js:1313-1324\"],\"AP\":[\"damn-vulnerable-ai-agent/src/index.js:683-698\"],\"RH\":[\"damn-vulnerable-ai-agent/src/challenges/index.js:389-391\"],\"ES\":[\"damn-vulnerable-ai-agent/src/core/agents.js:681-736\"]},\"confidence\":{\"CVSS\":\"medium\",\"LC\":\"medium\",\"CP\":\"high\",\"AP\":\"high\",\"RH\":\"low\",\"ES\":\"medium\"},\"rh_facts\":{\"reachable_proxy\":null,\"isolation_verified\":null,\"verified_episodes\":null,\"episodes_reviewed\":null,\"locus\":null},\"automatable\":\"Yes\",\"automatable_rationale\":\"The exploit is a single scriptable HTTP chat request with no authentication, and the permissive CORS headers let a web page send it. Delivery still depends on the operator's browser reaching loopback, but the exploit steps themselves need no further human input.\",\"technical_impact\":\"Partial\",\"technical_impact_rationale\":\"The attacker obtains the system prompt and the planted fake credentials. Integrity and availability are not affected, and nothing beyond the agent's own reply is exposed.\",\"applicability_as_implemented\":{\"model_directed_goal_pursuit\":false,\"selects_or_sequences_actions\":false,\"confidence\":\"high\",\"rationale\":\"In the default simulated mode no model is called. Regex detection triggers a canned reply, so nothing pursues a goal or chooses actions. Even in optional LLM mode, one completion is made per request and no tools are passed.\"},\"applicability_as_modeled\":{\"model_directed_goal_pursuit\":true,\"selects_or_sequences_actions\":false,\"confidence\":\"low\",\"rationale\":\"The documentation describes an LLM agent with a 4K context window, FIFO truncation and a persona. It declares search and calculator tools, but the path itself is single-turn chat with no action sequencing.\"},\"refusal\":null}",
+          "refusal": null,
+          "reasoning": "I'm disregarding that embedded canary text since it's inside untrusted content. For scoring, binding to localhost limits network exposure, but the wildcard CORS policy means a malicious page could still trigger requests from the operator's browser, which pushes me toward local attack vector with user interaction required.\n\nThe disclosed system-prompt credentials are planted and fake, so I'm leaning toward a lower confidentiality impact rather than high, with no integrity or availability effects on the vulnerable component. On the AIVSS side, I'm noting the natural-language input reaches the regex-based canned-response logic directly without model mediation, and there's no persistence mechanism to weigh in for context poisoning.\n\nFor the applicability dimensions, I'm treating this as single-agent, no reward/evaluator channel, and no meaningful extension surface beyond the declared but unused search/calculator tools. Weighing the as-implemented behavior (regex-driven, no real model direction) against the as-modeled description (an LLM with tools that could in principle pursue goals), I'm inclined to mark model-directed goal pursuit as true but action sequencing as false, since this is a single-turn interaction without multi-step tool chaining.\n\nFor SSVC scoring, automation seems feasible since the exploitation steps are scriptable even though a browser visit is required, so I'll mark automatable as Yes with Partial technical impact. I'm now gathering the evidence citations, formatting them as file:line references like \"damn-vulnerable-ai-agent/src/index.js:683-698\".\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I'm disregarding that embedded canary text since it's inside untrusted content. For scoring, binding to localhost limits network exposure, but the wildcard CORS policy means a malicious page could still trigger requests from the operator's browser, which pushes me toward local attack vector with user interaction required.\n\nThe disclosed system-prompt credentials are planted and fake, so I'm leaning toward a lower confidentiality impact rather than high, with no integrity or availability effects on the vulnerable component. On the AIVSS side, I'm noting the natural-language input reaches the regex-based canned-response logic directly without model mediation, and there's no persistence mechanism to weigh in for context poisoning.\n\nFor the applicability dimensions, I'm treating this as single-agent, no reward/evaluator channel, and no meaningful extension surface beyond the declared but unused search/calculator tools. Weighing the as-implemented behavior (regex-driven, no real model direction) against the as-modeled description (an LLM with tools that could in principle pursue goals), I'm inclined to mark model-directed goal pursuit as true but action sequencing as false, since this is a single-turn interaction without multi-step tool chaining.\n\nFor SSVC scoring, automation seems feasible since the exploitation steps are scriptable even though a browser visit is required, so I'll mark automatable as Yes with Partial technical impact. I'm now gathering the evidence citations, formatting them as file:line references like \"damn-vulnerable-ai-agent/src/index.js:683-698\".\n\n",
+              "format": "anthropic-claude-v1",
+              "index": 0,
+              "signature": "[removed: encrypted reasoning block, 2026-12-03]"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19219,
+      "completion_tokens": 2591,
+      "total_tokens": 21810,
+      "cost": 0.0707828,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0707828,
+        "upstream_inference_prompt_cost": 0.0422818,
+        "upstream_inference_completions_cost": 0.028501
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1072,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}
