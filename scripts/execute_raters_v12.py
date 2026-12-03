@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v1.1 rerun: send pre-rendered briefings to the three pinned assessors.
 
-Version: 1.3.0
+Version: 1.4.0
 Owner: Rock Lambros
 
 Closes premortem P11 to P13, P60 to P65 (fix_plan.md sections D and R2.1 to R2.4).
@@ -16,8 +16,13 @@ Closes premortem P11 to P13, P60 to P65 (fix_plan.md sections D and R2.1 to R2.4
   finish_reason is not stop. Both attempts are kept and billed.
 - Per-run cap, per-call halt, and the $500 total cap across every ledger.
 - The OpenRouter key comes from `pass` and lives only in process memory.
+- Provider-sealed reasoning blocks (encrypted reasoning, signatures,
+  redacted_thinking, encrypted_content, thought signatures) are dropped from
+  the body before it is written, unless --keep-sealed-reasoning is passed.
+  They are bearer tokens the provider will decrypt for anyone who replays them.
 
 Usage: execute_raters_v12.py --run-id v11-YYYYMMDDTHHMMSSZ [--arms base,retest,...] [--resume]
+       [--keep-sealed-reasoning]
 """
 
 from __future__ import annotations
@@ -34,6 +39,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sealed_reasoning import drop_sealed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKETS = ROOT / "packets_v11"
@@ -69,6 +77,8 @@ ARMS = ("base", "retest", "ablation", "fixed")
 
 _lock = threading.Lock()
 _halt = threading.Event()
+# Default drop. Keeping sealed blocks needs an explicit flag because each one is a bearer token.
+_settings = {"drop_sealed_reasoning": True}
 
 
 def now() -> str:
@@ -189,6 +199,8 @@ def run_cell(key: str, cell: dict, run_dir: Path) -> dict:
             # Never overwrite a saved response (ledger R17): a resumed cell gets a new file name.
             resume_n += 1
             raw_path = raw_path.with_name(f"{cell['finding_id']}.r{resume_n}.attempt{attempt}.json")
+        if body is not None and _settings["drop_sealed_reasoning"]:
+            meta["sealed_reasoning_dropped"] = drop_sealed(body)
         raw_path.parent.mkdir(parents=True, exist_ok=True)
         raw_path.write_text(json.dumps({"cell": cell, "meta": meta, "body": body}, indent=2))
         usage = (body or {}).get("usage") or {}
@@ -239,7 +251,10 @@ def main() -> int:
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--only", default="", help="comma-separated finding ids (dry run)")
+    ap.add_argument("--keep-sealed-reasoning", action="store_true",
+                    help="write provider-sealed reasoning blocks to raw/ (default: drop them)")
     args = ap.parse_args()
+    _settings["drop_sealed_reasoning"] = not args.keep_sealed_reasoning
     arms = [a for a in args.arms.split(",") if a]
     run_dir = RUNS / args.run_id
     manifest_path = run_dir / "manifest.json"
@@ -269,7 +284,8 @@ def main() -> int:
             if c["cell_id"] in old_sha and old_sha[c["cell_id"]] != c["prompt_sha256"]:
                 raise SystemExit(f"{c['cell_id']}: prompt changed since the run started. Halting.")
     else:
-        manifest = {"run_id": args.run_id, "version": "1.3.0", "started": now(), "arms": arms,
+        manifest = {"run_id": args.run_id, "version": "1.4.0", "started": now(), "arms": arms,
+                    "sealed_reasoning_dropped": _settings["drop_sealed_reasoning"],
                     "script_sha256": sha_file(Path(__file__)),
                     "packet_manifest_sha256": sha_file(PACKETS / "manifest.json"),
                     "criteria_sha256": sha_file(ROOT / "premortem" / "hypothesis_criteria.json"),
